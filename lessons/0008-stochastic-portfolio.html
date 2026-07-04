@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 0008 — 随机利率与投资组合理论 / Random Interest Rates &amp; Portfolio Theory</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>Lesson 0008 — 随机利率与投资组合理论<br>
+<span style="font-size:1.2rem;font-weight:400;">Random Interest Rates &amp; Portfolio Theory</span></h1>
+
+<p>
+在前面的课程中，利率 i 是一个已知的常数。但在现实中，未来的利率是<span class="en-term">random variables</span>（随机变量）。一个储户将 1 年期存款滚动续存 n 年，他面临的是随机年利率的乘积：S<sub>n</sub> = (1+i<sub>1</sub>)(1+i<sub>2</sub>)...(1+i<sub>n</sub>)。累积金额 S<sub>n</sub> 是随机的。本课推导了<span class="en-term">expected accumulated amount</span>（期望累积值）及其<span class="en-term">variance</span>（方差）。然后，我们将这些概念应用到<span class="en-term">portfolio theory</span>（投资组合理论）中：给定两种风险资产，各投多少才能最小化风险。
+</p>
+
+<h2>1. 期望累积值 / Expected Accumulated Amount</h2>
+
+<p>
+假设每年（第 t 年）的年利率是一个随机变量 i<sub>t</sub>。假设 i<sub>1</sub>, i<sub>2</sub>, ..., i<sub>n</sub> 是<span class="en-term">independent and identically distributed</span>（独立同分布，i.i.d.），其均值为 E[1+i<sub>t</sub>] = 1 + j，其中 j = E[i<sub>t</sub>] 是平均利率。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：写出累积金额表达式。</strong></span>
+  <span class="step">S<sub>n</sub> = (1 + i<sub>1</sub>)(1 + i<sub>2</sub>) ... (1 + i<sub>n</sub>)</span>
+
+  <span class="step"><strong>第二步：对两边取期望。</strong></span>
+  <span class="step">E[S<sub>n</sub>] = E[(1 + i<sub>1</sub>)(1 + i<sub>2</sub>) ... (1 + i<sub>n</sub>)]</span>
+
+  <span class="step"><strong>第三步：利用独立性将期望分解。</strong></span>
+  <span class="comment">对于独立的随机变量 X 和 Y：E[XY] = E[X]·E[Y]</span>
+  <span class="step">E[S<sub>n</sub>] = E[1 + i<sub>1</sub>] · E[1 + i<sub>2</sub>] · ... · E[1 + i<sub>n</sub>]</span>
+
+  <span class="step"><strong>第四步：由于 i</strong><sub><strong>t</strong></sub><strong> 是同分布的，每个因子都等于 1 + j。</strong></span>
+  <span class="step">E[S<sub>n</sub>] = (1 + j) · (1 + j) · ... · (1 + j) [共 n 次]</span>
+
+  <span class="result">E[S<sub>n</sub>] = (1 + j)<sup>n</sup></span>
+  <span class="comment">这恰好等同于每年按常数利率 j 计算的结果——在独立条件下，乘积的均值等于均值的乘积。</span>
+</div>
+
+<div class="concept-box">
+  <h4>注意</h4>
+  <p>结果 E[S<sub>n</sub>] = (1+j)<sup>n</sup> 依赖于<em>独立性</em>。如果利率之间存在相关性（例如，高利率之后往往跟着高利率），乘积的期望就不等于期望的乘积，计算也就更复杂。</p>
+</div>
+
+<h2>2. 累积值的方差 / Variance of the Accumulated Amount</h2>
+
+<p>
+我们需要计算 Var[S<sub>n</sub>] = E[S<sub>n</sub><sup>2</sup>] &minus; (E[S<sub>n</sub>])<sup>2</sup>。关键步骤是计算 E[S<sub>n</sub><sup>2</sup>]。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：将 S</strong><sub><strong>n</strong></sub><strong><sup>2</sup> 表示为乘积形式。</strong></span>
+  <span class="step">S<sub>n</sub><sup>2</sup> = [(1+i<sub>1</sub>)(1+i<sub>2</sub>)...(1+i<sub>n</sub>)]<sup>2</sup> = (1+i<sub>1</sub>)<sup>2</sup>(1+i<sub>2</sub>)<sup>2</sup>...(1+i<sub>n</sub>)<sup>2</sup></span>
+
+  <span class="step"><strong>第二步：利用独立性取期望。</strong></span>
+  <span class="step">E[S<sub>n</sub><sup>2</sup>] = E[(1+i<sub>1</sub>)<sup>2</sup>] · E[(1+i<sub>2</sub>)<sup>2</sup>] · ... · E[(1+i<sub>n</sub>)<sup>2</sup>]</span>
+
+  <span class="step"><strong>第三步：每个因子相同。设 E[(1+i)<sup>2</sup>] = E[1 + 2i + i<sup>2</sup>] = 1 + 2j + E[i<sup>2</sup>]。</strong></span>
+  <span class="comment">定义 i 的方差：s<sup>2</sup> = Var[i] = E[i<sup>2</sup>] &minus; j<sup>2</sup>，所以 E[i<sup>2</sup>] = j<sup>2</sup> + s<sup>2</sup></span>
+  <span class="step">E[(1+i)<sup>2</sup>] = 1 + 2j + (j<sup>2</sup> + s<sup>2</sup>) = 1 + 2j + j<sup>2</sup> + s<sup>2</sup></span>
+
+  <span class="step"><strong>第四步：因此 E[S</strong><sub><strong>n</strong></sub><strong><sup>2</sup>] = (1 + 2j + j</strong><sup><strong>2</strong></sup><strong> + s</strong><sup><strong>2</strong></sup><strong>)</strong><sup><strong>n</strong></sup>。</strong></span>
+
+  <span class="step"><strong>第五步：计算方差。</strong></span>
+  <span class="step">Var[S<sub>n</sub>] = E[S<sub>n</sub><sup>2</sup>] &minus; (E[S<sub>n</sub>])<sup>2</sup></span>
+  <span class="step">Var[S<sub>n</sub>] = (1 + 2j + j<sup>2</sup> + s<sup>2</sup>)<sup>n</sup> &minus; [(1 + j)<sup>2</sup>]<sup>n</sup></span>
+  <span class="step">= (1 + 2j + j<sup>2</sup> + s<sup>2</sup>)<sup>n</sup> &minus; (1 + 2j + j<sup>2</sup>)<sup>n</sup></span>
+  <span class="comment">注意：(1+j)<sup>2</sup> = 1 + 2j + j<sup>2</sup></span>
+
+  <span class="result">Var[S<sub>n</sub>] = (1 + 2j + j<sup>2</sup> + s<sup>2</sup>)<sup>n</sup> &minus; (1 + 2j + j<sup>2</sup>)<sup>n</sup></span>
+  <span class="comment">如果 s<sup>2</sup> > 0，第一项更大，所以 Var[S<sub>n</sub>] > 0——随机利率带来了不确定性。</span>
+</div>
+
+<h2>3. 数值示例：期望值与标准差 / Numerical Example: Expected Value and Standard Deviation</h2>
+
+<p>
+假设 i<sub>t</sub> 是 i.i.d.，j = E[i] = 0.04，Var[i] = s<sup>2</sup> = 0.0009（即标准差 3%）。投资 1 个单位，n = 10 年。计算 E[S<sub>10</sub>] 和 S<sub>10</sub> 的标准差。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：E[S</strong><sub><strong>10</strong></sub><strong>]。</strong></span>
+  <span class="step">E[S<sub>10</sub>] = (1 + 0.04)<sup>10</sup> = 1.04<sup>10</sup> = 1.4802</span>
+
+  <span class="step"><strong>第二步：E[(1+i)</strong><sup><strong>2</strong></sup><strong>] = 1 + 2j + j</strong><sup><strong>2</strong></sup><strong> + s</strong><sup><strong>2</strong></sup>。</strong></span>
+  <span class="step">= 1 + 2(0.04) + (0.04)<sup>2</sup> + 0.0009 = 1 + 0.08 + 0.0016 + 0.0009 = 1.0825</span>
+
+  <span class="step"><strong>第三步：E[S</strong><sub><strong>10</strong></sub><strong><sup>2</sup>] = (1.0825)</strong><sup><strong>10</strong></sup>。</strong></span>
+  <span class="step">(1.0825)<sup>10</sup> = e<sup>10·ln(1.0825)</sup> = e<sup>10·0.07926</sup> = e<sup>0.7926</sup> = 2.2091</span>
+
+  <span class="step"><strong>第四步：Var[S</strong><sub><strong>10</strong></sub><strong>] = 2.2091 &minus; (1.4802)</strong><sup><strong>2</strong></sup>。</strong></span>
+  <span class="step">(1.4802)<sup>2</sup> = 2.1910</span>
+  <span class="step">Var[S<sub>10</sub>] = 2.2091 &minus; 2.1910 = 0.0181</span>
+
+  <span class="step"><strong>第五步：标准差。</strong></span>
+  <span class="step">&sigma;<sub>S</sub> = &radic;0.0181 = 0.1345 = 期望值的 13.45%</span>
+  <span class="result">10 年后，1 个单位平均增长到约 1.48，标准差为 0.135。即使只有 3% 的温和利率不确定性，经过复利累积后也会产生显著的最终金额不确定性。</span>
+</div>
+
+<h2>4. 对数正态利率模型 / Lognormal Interest Rate Model</h2>
+
+<p>
+一个常见的假设是：ln(1+i<sub>t</sub>) 服从<span class="en-term">normal distribution</span>（正态分布）。如果 ln(1+i) ~ N(&mu;, &sigma;<sup>2</sup>)，那么 (1+i) 服从<span class="en-term">lognormal distribution</span>（对数正态分布）。这样做很方便，因为利率始终为正，而且对数正态分布的乘积仍然是对数正态分布。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>对数正态分布的性质：</strong></span>
+  <span class="step">如果 ln(X) ~ N(&mu;, &sigma;<sup>2</sup>)，那么：</span>
+  <span class="step">E[X] = e<sup>&mu; + &sigma;<sup>2</sup>/2</sup></span>
+  <span class="step">Var[X] = e<sup>2&mu; + &sigma;<sup>2</sup></sup> · (e<sup>&sigma;<sup>2</sup></sup> &minus; 1)</span>
+  <span class="step">E[X<sup>2</sup>] = e<sup>2&mu; + 2&sigma;<sup>2</sup></sup></span>
+  <span class="comment">这些结果来自正态分布的矩母函数：对 Z ~ N(&mu;,&sigma;<sup>2</sup>)，有 E[e<sup>tZ</sup>] = e<sup>&mu;t + &sigma;<sup>2</sup>t<sup>2</sup>/2</sup>。令 t=1 得 E[X]，令 t=2 得 E[X<sup>2</sup>]。</span>
+</div>
+
+<div class="formula-block">
+  <span class="step"><strong>对数正态的乘积仍然是对数正态：</strong></span>
+  <span class="step">S<sub>n</sub> = (1+i<sub>1</sub>)(1+i<sub>2</sub>)...(1+i<sub>n</sub>)</span>
+  <span class="step">ln(S<sub>n</sub>) = ln(1+i<sub>1</sub>) + ln(1+i<sub>2</sub>) + ... + ln(1+i<sub>n</sub>)</span>
+  <span class="step">每个 ln(1+i<sub>k</sub>) ~ N(&mu;, &sigma;<sup>2</sup>) 且相互独立</span>
+  <span class="step">独立正态分布之和仍然是正态分布：ln(S<sub>n</sub>) ~ N(n&mu;, n&sigma;<sup>2</sup>)</span>
+  <span class="result">因此 S<sub>n</sub> ~ 对数正态(n&mu;, n&sigma;<sup>2</sup>)</span>
+  <span class="comment">所以 E[S<sub>n</sub>] = e<sup>n&mu; + n&sigma;<sup>2</sup>/2</sup> = (e<sup>&mu;+&sigma;<sup>2</sup>/2</sup>)<sup>n</sup> = (1+j)<sup>n</sup>，与我们之前的结果一致。</span>
+</div>
+
+<h2>5. 投资组合理论——两种风险资产 / Portfolio Theory — Two Risky Assets</h2>
+
+<p>
+考虑两种资产 A 和 B，其随机收益率分别为 R<sub>A</sub> 和 R<sub>B</sub>。你将财富的 x 比例投入 A，(1&minus;x) 投入 B。<span class="en-term">portfolio return</span>（投资组合收益率）为 R<sub>p</sub> = x·R<sub>A</sub> + (1&minus;x)·R<sub>B</sub>。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：期望组合收益率。</strong></span>
+  <span class="step">E[R<sub>p</sub>] = E[x·R<sub>A</sub> + (1&minus;x)·R<sub>B</sub>]</span>
+  <span class="step">= x·E[R<sub>A</sub>] + (1&minus;x)·E[R<sub>B</sub>]</span>
+  <span class="comment">期望的线性性：E[aX + bY] = a·E[X] + b·E[Y]</span>
+
+  <span class="step"><strong>第二步：组合方差。</strong></span>
+  <span class="step">Var[R<sub>p</sub>] = Var[x·R<sub>A</sub> + (1&minus;x)·R<sub>B</sub>]</span>
+  <span class="step">= x<sup>2</sup>·Var[R<sub>A</sub>] + (1&minus;x)<sup>2</sup>·Var[R<sub>B</sub>] + 2x(1&minus;x)·Cov(R<sub>A</sub>, R<sub>B</sub>)</span>
+  <span class="comment">回顾：Var[aX + bY] = a<sup>2</sup>V<sub>X</sub> + b<sup>2</sup>V<sub>Y</sub> + 2ab·Cov(X,Y)</span>
+  <span class="step">令 V<sub>A</sub> = Var[R<sub>A</sub>]，V<sub>B</sub> = Var[R<sub>B</sub>]，C = Cov(R<sub>A</sub>, R<sub>B</sub>)。</span>
+
+  <span class="result">Var[R<sub>p</sub>] = x<sup>2</sup>·V<sub>A</sub> + (1&minus;x)<sup>2</sup>·V<sub>B</sub> + 2x(1&minus;x)·C</span>
+</div>
+
+<div class="concept-box">
+  <h4>分散化的直觉理解</h4>
+  <p>如果 Cov(R<sub>A</sub>, R<sub>B</sub>) 较小（甚至为负），则 2x(1&minus;x)C 这一项就较小（或为负）。组合的方差可以<em>低于其中任何一个资产的方差</em>。这就是<span class="en-term">diversification</span>（分散投资）的数学基础：通过组合变动方向不完全一致的资产，你可以在不一定降低期望收益的情况下减少风险。</p>
+</div>
+
+<h2>6. 最小方差投资组合 / Minimum-Variance Portfolio</h2>
+
+<p>
+要找到使方差<em>最小化</em>的组合权重 x，对 Var[R<sub>p</sub>] 关于 x 求导并设为零。<strong>每一步代数推导都会展示。</strong>
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：将 Var[R</strong><sub><strong>p</strong></sub><strong>] 写成 x 的函数，展开 (1&minus;x)</strong><sup><strong>2</strong></sup>。</strong></span>
+  <span class="step">Var(x) = x<sup>2</sup>·V<sub>A</sub> + (1 &minus; 2x + x<sup>2</sup>)·V<sub>B</sub> + 2x(1&minus;x)·C</span>
+  <span class="comment">因为 (1&minus;x)<sup>2</sup> = 1 &minus; 2x + x<sup>2</sup></span>
+  <span class="step">= x<sup>2</sup>·V<sub>A</sub> + V<sub>B</sub> &minus; 2x·V<sub>B</sub> + x<sup>2</sup>·V<sub>B</sub> + 2x·C &minus; 2x<sup>2</sup>·C</span>
+  <span class="comment">因为 2x(1&minus;x)·C = 2x·C &minus; 2x<sup>2</sup>·C</span>
+  <span class="step">合并 x<sup>2</sup>、x 和常数项：</span>
+  <span class="step">Var(x) = x<sup>2</sup>·(V<sub>A</sub> + V<sub>B</sub> &minus; 2C) + x·(&minus;2V<sub>B</sub> + 2C) + V<sub>B</sub></span>
+
+  <span class="step"><strong>第二步：对 x 求导。</strong></span>
+  <span class="step">d(Var)/dx = 2x·(V<sub>A</sub> + V<sub>B</sub> &minus; 2C) + (&minus;2V<sub>B</sub> + 2C)</span>
+  <span class="comment">d/dx[x<sup>2</sup>] = 2x；d/dx[x] = 1；d/dx[常数] = 0</span>
+
+  <span class="step"><strong>第三步：令导数为零，解出 x。</strong></span>
+  <span class="step">2x·(V<sub>A</sub> + V<sub>B</sub> &minus; 2C) + 2C &minus; 2V<sub>B</sub> = 0</span>
+  <span class="step">2x·(V<sub>A</sub> + V<sub>B</sub> &minus; 2C) = 2V<sub>B</sub> &minus; 2C</span>
+  <span class="step">两边同时除以 2：</span>
+  <span class="step">x·(V<sub>A</sub> + V<sub>B</sub> &minus; 2C) = V<sub>B</sub> &minus; C</span>
+
+  <span class="result">x* = (V<sub>B</sub> &minus; C) / (V<sub>A</sub> + V<sub>B</sub> &minus; 2C)</span>
+  <span class="comment">这就是投入资产 A 的最小方差权重。B 的权重则为 1 &minus; x*。</span>
+
+  <span class="step"><strong>第四步：通过二阶导数验证。</strong></span>
+  <span class="step">d<sup>2</sup>(Var)/dx<sup>2</sup> = 2(V<sub>A</sub> + V<sub>B</sub> &minus; 2C)</span>
+  <span class="step">当 V<sub>A</sub> + V<sub>B</sub> > 2Cov 时该值为正——只要 &rho; < 1 就成立。所以 x* 确实对应的是一个<em>最小值</em>。</span>
+</div>
+
+<h2>7. 投资组合数值示例 / Worked Portfolio Example</h2>
+
+<p>
+假设资产 A：E[R<sub>A</sub>] = 12%，&sigma;<sub>A</sub> = 20%。资产 B：E[R<sub>B</sub>] = 8%，&sigma;<sub>B</sub> = 10%。协方差 C = 0.005（因此 &rho; = 0.005/(0.2·0.1) = 0.25）。求最小方差组合及其期望收益率。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>方差：</strong> V<sub>A</sub> = 0.2<sup>2</sup> = 0.04，V<sub>B</sub> = 0.1<sup>2</sup> = 0.01</span>
+
+  <span class="step"><strong>A 的最小方差权重：</strong></span>
+  <span class="step">x* = (0.01 &minus; 0.005) / (0.04 + 0.01 &minus; 2·0.005)</span>
+  <span class="step">= 0.005 / (0.05 &minus; 0.01) = 0.005 / 0.04 = 0.125 = 12.5%</span>
+  <span class="comment">投入 12.5% 在风险较高的资产 A 中，87.5% 在较安全的资产 B 中。</span>
+
+  <span class="step"><strong>最小方差组合的期望收益率：</strong></span>
+  <span class="step">E[R<sub>p</sub>] = 0.125(12%) + 0.875(8%) = 1.5% + 7.0% = 8.5%</span>
+
+  <span class="step"><strong>最小方差组合的方差：</strong></span>
+  <span class="step">Var[R<sub>p</sub>] = (0.125)<sup>2</sup>(0.04) + (0.875)<sup>2</sup>(0.01) + 2(0.125)(0.875)(0.005)</span>
+  <span class="step">= 0.015625·0.04 + 0.765625·0.01 + 2·0.109375·0.005</span>
+  <span class="step">= 0.000625 + 0.007656 + 0.001094 = 0.009375</span>
+  <span class="step">&sigma;<sub>p</sub> = &radic;0.009375 = 0.0968 = 9.68%</span>
+
+  <span class="step"><strong>注意：</strong> &sigma;<sub>p</sub> = 9.68% 比 &sigma;<sub>B</sub> = 10% 还低！虽然我们加入了一个风险更高的资产（&sigma;<sub>A</sub> = 20%），但组合风险反而降到了比最安全的资产还低的水平。</span>
+  <span class="result">这就是<strong>分散化收益</strong>（diversification benefit）：因为 &rho; = 0.25 < 1，将不完全相关的资产组合在一起，可以将风险降到低于任何一个单一资产的水平。</span>
+</div>
+
+<div class="concept-box">
+  <h4>特殊情况</h4>
+  <p><strong>完全正相关（&rho; = 1）：</strong> Cov = &sigma;<sub>A</sub>&sigma;<sub>B</sub>。最小方差组合可能在某资产上的权重为零或负——这意味着你需要<em>做空</em>来降低方差。</p>
+  <p><strong>完全负相关（&rho; = &minus;1）：</strong> Cov = &minus;&sigma;<sub>A</sub>&sigma;<sub>B</sub>。你可以通过选择合适的权重将组合方差降到恰好为零。这就是用两种风险资产构建出一个无风险组合。</p>
+  <p><strong>零相关（&rho; = 0）：</strong> Cov = 0。此时 x* = V<sub>B</sub> / (V<sub>A</sub> + V<sub>B</sub>)。方差较低的资产会得到较大的权重。</p>
+</div>
+
+<h2>8. 小测验 / Quiz</h2>
+
+<div class="quiz-block">
+  <h4>问题 1</h4>
+  <p class="question">如果年利率是 i.i.d.，均值 j = 0.04，那么 1 个单位 5 年后的期望累积值 E[S<sub>5</sub>] 是多少？</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 1 + 5j = 1.20</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">B. (1 + j)<sup>5</sup> = (1.04)<sup>5</sup> &asymp; 1.2167</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">C. (1 + j)<sup>5</sup> + s<sup>2</sup>，其中 s<sup>2</sup> = Var[i]</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 在不知道分布的情况下无法确定</div>
+  <div class="explanation" id="q1-expl" style="display:none;">
+    <strong>正确：B。</strong> 因为 i<sub>t</sub> 是独立的，E[(1+i<sub>1</sub>)...(1+i<sub>5</sub>)] = E[1+i<sub>1</sub>]...E[1+i<sub>5</sub>] = (1+j)<sup>5</sup>。选项 A 使用的是单利，对复利累积来说不正确。选项 C 多加了一个不应该出现在期望中的方差项。选项 D 错误：由于独立性，期望只取决于均值。
+  </div>
+  <button onclick="var e=document.getElementById('q1-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="quiz-block">
+  <h4>问题 2</h4>
+  <p class="question">两种资产组合 R<sub>p</sub> = x·R<sub>A</sub> + (1&minus;x)·R<sub>B</sub> 的方差取决于下列哪个？</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 仅取决于单个方差 V<sub>A</sub> 和 V<sub>B</sub></div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 仅取决于协方差 Cov(R<sub>A</sub>, R<sub>B</sub>)</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">C. 取决于单个方差、协方差和组合权重</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 仅取决于期望收益率 E[R<sub>A</sub>] 和 E[R<sub>B</sub>]</div>
+  <div class="explanation" id="q2-expl" style="display:none;">
+    <strong>正确：C。</strong> Var[R<sub>p</sub>] = x<sup>2</sup>V<sub>A</sub> + (1&minus;x)<sup>2</sup>V<sub>B</sub> + 2x(1&minus;x)Cov(R<sub>A</sub>,R<sub>B</sub>)。三个部分缺一不可。选项 A 忽略了关键的协方差项。选项 B 忽略了个体方差。选项 D 将方差和期望收益率混淆了。
+  </div>
+  <button onclick="var e=document.getElementById('q2-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="quiz-block">
+  <h4>问题 3</h4>
+  <p class="question">为什么分散投资能降低组合风险？</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 因为它能保证更高的收益率</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 因为它能消除所有风险</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">C. 因为当资产收益率不完全相关时，组合方差小于个体方差的加权平均</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 因为组合的期望收益率始终高于单个资产的收益率</div>
+  <div class="explanation" id="q3-expl" style="display:none;">
+    <strong>正确：C。</strong> 当 &rho; < 1 时，协方差项 2x(1&minus;x)Cov 小于 2x(1&minus;x)&sigma;<sub>A</sub>&sigma;<sub>B</sub>，因此 Var[R<sub>p</sub>] < (x&sigma;<sub>A</sub> + (1&minus;x)&sigma;<sub>B</sub>)<sup>2</sup>。选项 A 和 D 把收益率和风险混为一谈。选项 B 错误：只有完全负相关才能消除所有风险。
+  </div>
+  <button onclick="var e=document.getElementById('q3-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="summary">
+  <h4>核心公式 — Lesson 0008</h4>
+  <ul>
+    <li><strong>期望累积值（i.i.d. 利率）：</strong> E[S<sub>n</sub>] = (1 + j)<sup>n</sup>，其中 j = E[i]</li>
+    <li><strong>累积值的方差：</strong> Var[S<sub>n</sub>] = (1 + 2j + j<sup>2</sup> + s<sup>2</sup>)<sup>n</sup> &minus; (1 + j)<sup>2n</sup></li>
+    <li><strong>对数正态：若 ln(1+i) ~ N(&mu;,&sigma;<sup>2</sup>)：</strong> E[1+i] = e<sup>&mu;+&sigma;<sup>2</sup>/2</sup>，Var[1+i] = e<sup>2&mu;+&sigma;<sup>2</sup></sup>(e<sup>&sigma;<sup>2</sup></sup>&minus;1)</li>
+    <li><strong>i.i.d. 对数正态的乘积：</strong> S<sub>n</sub> ~ 对数正态(n&mu;, n&sigma;<sup>2</sup>)</li>
+    <li><strong>组合期望收益率：</strong> E[R<sub>p</sub>] = x·E[R<sub>A</sub>] + (1&minus;x)·E[R<sub>B</sub>]</li>
+    <li><strong>组合方差：</strong> Var[R<sub>p</sub>] = x<sup>2</sup>V<sub>A</sub> + (1&minus;x)<sup>2</sup>V<sub>B</sub> + 2x(1&minus;x)Cov(R<sub>A</sub>,R<sub>B</sub>)</li>
+    <li><strong>最小方差权重：</strong> x* = (V<sub>B</sub> &minus; C) / (V<sub>A</sub> + V<sub>B</sub> &minus; 2C)</li>
+  </ul>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="/lessons/0007-immunisation.html">Lesson 0007：免疫理论与雷丁顿条件 / Immunisation &amp; Redington's Conditions</a>
+  <a class="toc" href="/">目录 / Table of Contents</a>
+  <a class="next" href="/lessons/0009-utility-capm.html">Lesson 0009：效用理论与CAPM / Utility Theory &amp; CAPM</a>
+</nav>
+
+<div class="ask-agent">
+  <strong>向你的教学助手提问</strong><br>
+  方差的推导卡住了？想看看协方差为什么会出现在组合方差公式里？输入你的问题，我会把任何一步重新推导一遍，不跳过任何一个代数细节。
+</div>
+
+</body>
+</html>

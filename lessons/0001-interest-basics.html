@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 0001 课 — 利率基础 / Interest Rates Fundamentals</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>第 0001 课：利率基础<br><small>Interest Rates Fundamentals (Lìlǜ Jīchǔ)</small></h1>
+
+<p>
+金融数学所有概念都建立在一个核心思想之上：<strong>今天的钱比明天的钱更值钱</strong>。本课将建立利息的词汇体系和代数基础——包括 <span class="en-term">effective rate i（实际利率）</span>、<span class="en-term">nominal rates i<sup>(p)</sup>（名义利率）</span>、<span class="en-term">discount rate d（贴现率）</span>、<span class="en-term">nominal discount rates d<sup>(p)</sup>（名义贴现率）</span> 以及 <span class="en-term">discount factor v（贴现因子）</span>。现在把这些关系掌握好，后续的年金、贷款、债券等内容就会轻松很多。
+</p>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2>1. 单利与复利 / Simple vs Compound Interest</h2>
+
+<p>
+假设你把本金 <strong>P</strong>（<span class="en-term">principal / 本金</span>）投资 <strong>n</strong> 年，年利率为 <strong>i</strong>。最终累积金额 <strong>A</strong> 取决于按 <span class="en-term">simple interest（单利）</span> 还是 <span class="en-term">compound interest（复利）</span> 计算。
+</p>
+
+<div class="concept-box">
+  <h4>核心区别</h4>
+  <p><span class="en-term">单利（Simple interest）</span>每年只对原始本金计息。<span class="en-term">复利（Compound interest）</span>对本金<em>和</em>之前所有累积的利息一起计息——这就是"利滚利"，是整个金融数学最基本的驱动机制。</p>
+</div>
+
+<div class="formula-block">
+  <h4>推导 — 单利（Simple Interest）</h4>
+  <span class="step">第 0 年：金额 = P</span>
+  <span class="step">第 1 年：金额 = P + P·i = P(1 + i)</span>
+  <span class="step">第 2 年：金额 = P(1 + i) + P·i = P(1 + 2i) — 只有 P 产生利息，之前的 P·i 不再生息</span>
+  <span class="step">第 n 年：金额 = P(1 + ni)</span>
+  <span class="comment">每年增加的利息完全相同，都是 P·i。</span>
+  <span class="result">A = P(1 + ni) &emsp; (Simple Interest / 单利)</span>
+</div>
+
+<div class="formula-block">
+  <h4>推导 — 复利（Compound Interest）</h4>
+  <span class="step">第 0 年：金额 = P</span>
+  <span class="step">第 1 年：金额 = P(1 + i)</span>
+  <span class="step">第 2 年：金额 = P(1 + i) + P(1 + i)·i = P(1 + i)(1 + i) = P(1 + i)<sup>2</sup></span>
+  <span class="step">第 3 年：金额 = P(1 + i)<sup>2</sup>(1 + i) = P(1 + i)<sup>3</sup></span>
+  <span class="comment">每年整个余额都乘以增长因子 (1 + i)。</span>
+  <span class="result">A = P(1 + i)<sup>n</sup> &emsp; (Compound Interest / 复利)</span>
+</div>
+
+<div class="concept-box">
+  <h4>两者何时相等？</h4>
+  <p>当 n = 1 时，单利和复利的结果完全相同。当 n &lt; 1（不足一年）时，单利反而<em>大于</em>复利。当 n &gt; 1 时，由于"利滚利"效应，复利永远大于单利。</p>
+</div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2>2. 实际利率 / Effective Rate of Interest</h2>
+
+<p>
+<span class="en-term">实际利率（effective rate of interest）i</span> 衡量的是一项投资在一年内的实际增长，表示为年初投资金额的比例。
+</p>
+
+<div class="formula-block">
+  <h4>定义</h4>
+  <span class="step">设 A(0) = 时刻 0 的金额</span>
+  <span class="step">设 A(1) = 时刻 1 的金额</span>
+  <span class="step">一年内的增长 = A(1) − A(0)</span>
+  <span class="step">实际利率 i = 增长额 / 初始本金 = [A(1) − A(0)] / A(0)</span>
+  <span class="comment">这是一个简单直观的定义：你赚到的钱占本金的比例是多少？</span>
+  <span class="result">i = [A(1) − A(0)] / A(0) &emsp; → &emsp; A(1) = A(0)(1 + i)</span>
+</div>
+
+<p>
+数量 <strong>(1 + i)</strong> 被称为 <span class="en-term">累积因子（accumulation factor）</span>——也就是你向前推一年所乘的倍数。如果 i = 5%，那么 1 + i = 1.05，每一块钱一年后变成 1.05 元。
+</p>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2>3. 名义利率 / Nominal Rates of Interest</h2>
+
+<p>
+实际中，利息的支付频率往往高于每年一次——按季度、按月、甚至按天。所谓的 <span class="en-term">名义利率（nominal rate）i<sup>(p)</sup></span> 就是当一年计息 p 次时<em>报出的</em>年利率。它并不是真实的年增长率；因为忽略了年内复利效应，它总是低于实际利率。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — 名义利率转实际利率</h4>
+  <span class="step">假设一年计息 p 次，每个子周期的利率为 i<sup>(p)</sup>/p。</span>
+  <span class="step">每个子周期的累积因子为 (1 + i<sup>(p)</sup>/p)。</span>
+  <span class="step">经过 p 个子周期（即一整年），累积因子为 (1 + i<sup>(p)</sup>/p)<sup>p</sup>。</span>
+  <span class="step">这个值必须等于实际年累积因子 (1 + i)。</span>
+  <span class="result">(1 + i<sup>(p)</sup>/p)<sup>p</sup> = 1 + i</span>
+</div>
+
+<div class="concept-box">
+  <h4>计算示例 — 按月复利</h4>
+  <p>某银行报出的 <span class="en-term">名义利率，按月转换（nominal rate convertible monthly）</span> 为 6%，即 i<sup>(12)</sup> = 0.06。</p>
+  <p>第 1 步：月实际利率 = i<sup>(12)</sup>/12 = 0.06/12 = 0.005 = 每月 0.5%。</p>
+  <p>第 2 步：年累积因子 = (1 + 0.005)<sup>12</sup> = 1.005<sup>12</sup>。</p>
+  <p>第 3 步：1.005<sup>12</sup> = 1.06167781...</p>
+  <p>第 4 步：实际年利率 i = 1.061678 − 1 = 0.06168 = <strong>6.168%</strong>。</p>
+  <p>注意：实际利率（6.168%）高于报出的名义利率（6%），因为每月的利息本身在年内又产生了利息。</p>
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2>4. 贴现率 / Rate of Discount</h2>
+
+<p>
+利率向前看（"我的一块钱会增长到多少？"），而贴现率向后看（"未来的一块钱今天值多少？"）。<span class="en-term">实际贴现率（effective rate of discount）d</span> 衡量的是利息占<em>年末</em>金额的比例。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — d 与 i 的关系</h4>
+  <span class="step">定义：d = 利息额 / 年末金额 = [A(1) − A(0)] / A(1)</span>
+  <span class="step">已知 A(1) = A(0)(1 + i)，代入：</span>
+  <span class="step">d = [A(0)(1 + i) − A(0)] / [A(0)(1 + i)]</span>
+  <span class="step">d = [A(0)(1 + i − 1)] / [A(0)(1 + i)] = A(0)·i / [A(0)(1 + i)]</span>
+  <span class="step">消去 A(0)：d = i / (1 + i)</span>
+  <span class="result">d = i / (1 + i) = i · v &emsp; （因为 v = 1/(1+i)）</span>
+</div>
+
+<div class="formula-block">
+  <h4>推导 — 用 d 表示 i</h4>
+  <span class="step">从 d = i / (1 + i) 出发</span>
+  <span class="step">两边同乘 (1 + i)：d(1 + i) = i</span>
+  <span class="step">展开：d + d·i = i</span>
+  <span class="step">移项合并 i：d = i − d·i = i(1 − d)</span>
+  <span class="step">解出 i：i = d / (1 − d)</span>
+  <span class="result">i = d / (1 − d)</span>
+</div>
+
+<div class="concept-box">
+  <h4>含义解释</h4>
+  <p>如果 i = 5%，那么 d = 0.05 / 1.05 = 0.04762 = 4.762%。这意味着：要在年末拿到 1 块钱，今天需要投入 1 − d = 0.95238 元。贴现率 d <em>永远</em>在数值上小于 i，因为同样的利息额被除以了更大的年末金额。</p>
+</div>
+
+<!-- ==================== SECTION 5 ==================== -->
+<h2>5. 名义贴现率 / Nominal Discount Rate</h2>
+
+<p>
+就像我们可以报出每年转换 p 次的名义利率一样，我们也可以报出每年转换 p 次的 <span class="en-term">名义贴现率（nominal discount rates）d<sup>(p)</sup></span>。其关系与名义利率类似，但有一个关键的符号变化——用减号而非加号。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — 名义贴现率转实际贴现率</h4>
+  <span class="step">如果一年贴现 p 次，每个子周期的贴现率为 d<sup>(p)</sup>/p。</span>
+  <span class="step">一个子周期的贴现因子为 (1 − d<sup>(p)</sup>/p)。</span>
+  <span class="step">经过 p 个子周期，年贴现因子为 (1 − d<sup>(p)</sup>/p)<sup>p</sup>。</span>
+  <span class="step">这个值必须等于实际年贴现因子 v = 1 − d。</span>
+  <span class="result">(1 − d<sup>(p)</sup>/p)<sup>p</sup> = 1 − d = v</span>
+</div>
+
+<!-- ==================== SECTION 6 ==================== -->
+<h2>6. 贴现因子 / The Discount Factor v</h2>
+
+<p>
+<span class="en-term">贴现因子（discount factor）v</span> 是一年后支付 1 单位的现值。它是精算数学中最重要的常数。
+</p>
+
+<div class="formula-block">
+  <h4>定义与关键恒等式</h4>
+  <span class="step">v = 1 / (1 + i) — 顾名思义，它是累积因子的倒数</span>
+  <span class="step">v = 1 − d — 因为今天投入 v，按利率 i 增长，一年后 v(1+i) = 1</span>
+  <span class="step">d = 1 − v = i·v — 贴现额就是现值产生的利息</span>
+  <span class="result">v = 1/(1+i) = 1 − d</span>
+</div>
+
+<!-- ==================== SECTION 7 ==================== -->
+<h2>7. 核心关系速查表 / Key Relationships — The Cheat Sheet</h2>
+
+<p>以下六个关系构成了一个封闭的代数系统。只要知道 {i, d, v, i<sup>(p)</sup>, d<sup>(p)</sup>} 中的任意一个，就能求出所有其他的。</p>
+
+<table>
+  <thead>
+    <tr><th>关系</th><th>公式</th><th>文字表述</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>由 i 求 d</td><td>d = i·v = i/(1+i)</td><td>贴现额就是利息贴现一年后的值</td></tr>
+    <tr><td>由 d 求 i</td><td>i = d/(1−d)</td><td>利息就是贴现额向前累积一年后的值</td></tr>
+    <tr><td>i − d</td><td>i − d = i·d</td><td>i 与 d 之差等于两者的乘积</td></tr>
+    <tr><td>由 i 求 v</td><td>v = 1/(1+i)</td><td>贴现因子是累积因子的倒数</td></tr>
+    <tr><td>名义 i</td><td>(1+i<sup>(p)</sup>/p)<sup>p</sup> = 1+i</td><td>由 p 次转换名义利率求实际利率</td></tr>
+    <tr><td>名义 d</td><td>(1−d<sup>(p)</sup>/p)<sup>p</sup> = 1−d = v</td><td>由 p 次转换名义贴现求年贴现因子</td></tr>
+  </tbody>
+</table>
+
+<div class="concept-box">
+  <h4>技巧提示 — 对称性</h4>
+  <p>注意结构的对称性：利率用<strong>加号</strong>，<em>向上</em>累积到 (1+i)；贴现用<strong>减号</strong>，<em>向下</em>折现到 v = 1−d。学会在这两种视角之间自由切换，考试就搞定了一半。</p>
+</div>
+
+<!-- ==================== SECTION 8 ==================== -->
+<h2>8. 例题 / Worked Example</h2>
+
+<div class="formula-block">
+  <h4>例题：将 i<sup>(12)</sup> = 6% 转换为实际年利率</h4>
+  <span class="step">已知：i<sup>(12)</sup> = 0.06，所以每月利率 = 0.06/12 = 0.005 = 每月 0.5%。</span>
+  <span class="step">12 个月的累积因子 = (1 + 0.005)<sup>12</sup>。</span>
+  <span class="step">计算：1.005<sup>12</sup> = 1.005 × 1.005 × ...（乘 12 次）。</span>
+  <span class="step">用计算器：1.005<sup>12</sup> = 1.06167781...</span>
+  <span class="step">实际年利率 i = 1.061678 − 1 = 0.061678。</span>
+  <span class="result">i = 6.17% 年实际利率（保留两位小数）</span>
+</div>
+
+<!-- ==================== QUIZ ==================== -->
+<h2>9. 小测验 / Quick Quiz</h2>
+
+<div class="quiz-block">
+  <h4>第 1 题 — i 与 d 的关系</h4>
+  <p class="question">如果实际利率 i = 10%，那么实际贴现率 d 是多少？</p>
+  <div class="option" onclick="this.classList.add('correct');document.getElementById('q1-explanation').style.display='block';document.getElementById('q1-btn').style.display='none'">A. 9.09%</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q1-explanation').style.display='block';document.getElementById('q1-btn').style.display='none'">B. 11.11%</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q1-explanation').style.display='block';document.getElementById('q1-btn').style.display='none'">C. 10.00%</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q1-explanation').style.display='block';document.getElementById('q1-btn').style.display='none'">D. 8.33%</div>
+  <button id="q1-btn" onclick="document.getElementById('q1-explanation').style.display='block';this.style.display='none'">查看答案</button>
+  <div id="q1-explanation" class="explanation" style="display:none">
+    <strong>正确答案：A — 9.09%。</strong><br>
+    使用公式 d = i/(1+i) = 0.10/1.10 = 0.090909... = 9.09%。<br>
+    <strong>B 为什么错：</strong>11.11% 是用 i/(1−i) 算出来的——这是错误的，分母应该是 (1+i)，不是 (1−i)。<br>
+    <strong>C 为什么错：</strong>除了两者都为零的情况外，d 和 i 永远不会相等。d = i 当且仅当 i = 0。<br>
+    <strong>D 为什么错：</strong>8.33% 可能来自 i/(1+2i) 或其他错误公式。记住：d = i/(1+i)。
+  </div>
+</div>
+
+<div class="quiz-block">
+  <h4>第 2 题 — 名义利率转实际利率</h4>
+  <p class="question">某银行提供一个储蓄账户，名义利率为年利率 4%，按季度复利。实际年利率是多少？</p>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q2-explanation').style.display='block';document.getElementById('q2-btn').style.display='none'">A. 4.00%</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q2-explanation').style.display='block';document.getElementById('q2-btn').style.display='none'">B. 4.04%</div>
+  <div class="option" onclick="this.classList.add('correct');document.getElementById('q2-explanation').style.display='block';document.getElementById('q2-btn').style.display='none'">C. 4.06%</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q2-explanation').style.display='block';document.getElementById('q2-btn').style.display='none'">D. 4.16%</div>
+  <button id="q2-btn" onclick="document.getElementById('q2-explanation').style.display='block';this.style.display='none'">查看答案</button>
+  <div id="q2-explanation" class="explanation" style="display:none">
+    <strong>正确答案：C — 4.06%。</strong><br>
+    i<sup>(4)</sup> = 4% → 季度利率 = 1% → (1.01)<sup>4</sup> − 1 = 1.040604 − 1 = 0.0406 = 4.06%。<br>
+    <strong>A 为什么错：</strong>4.00% 完全忽略了季度复利效应。当 p &gt; 1 时，实际利率必须大于名义利率。<br>
+    <strong>B 为什么错：</strong>4.04% 对应的是半年复利（p=2）的结果，而非季度复利（p=4）。<br>
+    <strong>D 为什么错：</strong>4.16% 对应的是按月复利（p=12）的结果——数值很接近，但不是季度复利。
+  </div>
+</div>
+
+<div class="quiz-block">
+  <h4>第 3 题 — 短期下单利 vs 复利</h4>
+  <p class="question">你投资 £1000，期限 6 个月，i = 8% 年实际利率。哪种计息方式收益更多？</p>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q3-explanation').style.display='block';document.getElementById('q3-btn').style.display='none'">A. 复利永远收益更多</div>
+  <div class="option" onclick="this.classList.add('correct');document.getElementById('q3-explanation').style.display='block';document.getElementById('q3-btn').style.display='none'">B. 期限不足一年时，单利收益更多</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q3-explanation').style.display='block';document.getElementById('q3-btn').style.display='none'">C. 两者收益永远相同</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q3-explanation').style.display='block';document.getElementById('q3-btn').style.display='none'">D. 取决于本金大小</div>
+  <button id="q3-btn" onclick="document.getElementById('q3-explanation').style.display='block';this.style.display='none'">查看答案</button>
+  <div id="q3-explanation" class="explanation" style="display:none">
+    <strong>正确答案：B — 期限不足一年时，单利收益更多。</strong><br>
+    当 n = 0.5：单利 → 1000(1 + 0.5×0.08) = £1040。复利 → 1000(1.08)<sup>0.5</sup> = £1039.23。单利多出约 £0.77。<br>
+    <strong>A 为什么错：</strong>只有在 n &gt; 1 时复利才胜过单利。n &lt; 1 时情况正好相反。<br>
+    <strong>C 为什么错：</strong>只有在 n = 1（恰好一年）时两者才相等。<br>
+    <strong>D 为什么错：</strong>比较结果只取决于 n 和 i，与 P 无关——P 翻倍，两个结果都会等比例翻倍。
+  </div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<div class="summary">
+  <h4>核心公式速记 — 第 0001 课</h4>
+  <ul>
+    <li>单利：A = P(1 + ni)</li>
+    <li>复利：A = P(1 + i)<sup>n</sup></li>
+    <li>实际利率：i = [A(1) − A(0)] / A(0)</li>
+    <li>名义转实际：(1 + i<sup>(p)</sup>/p)<sup>p</sup> = 1 + i</li>
+    <li>贴现率：d = i/(1+i) = i·v</li>
+    <li>由贴现求利率：i = d/(1−d)</li>
+    <li>关键恒等式：i − d = i·d</li>
+    <li>贴现因子：v = 1/(1+i) = 1 − d</li>
+    <li>名义贴现：(1 − d<sup>(p)</sup>/p)<sup>p</sup> = 1 − d = v</li>
+  </ul>
+</div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="lesson-nav">
+  <span class="prev" style="color:#999;">← 第 0000 课</span>
+  <a class="toc" href="../index.html">目录 / Table of Contents</a>
+  <a class="next" href="0002-force-of-interest.html">第 0002 课：利息力 / Force of Interest →</a>
+</nav>
+
+<!-- ==================== ASK AGENT ==================== -->
+<div class="ask-agent">
+  <strong>有问题吗？/ Got a question?</strong><br>
+  向助教提问：比如 <em>"名义利率和实际利率有什么区别？"</em> 或者 <em>"能再给我示范一个把 d 转成 i 的例子吗？"</em>。遇到任何让你困惑的步骤，助教随时可以帮你解答。
+</div>
+
+</body>
+</html>

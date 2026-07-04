@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 0009 — 效用理论、风险厌恶与CAPM / Utility Theory, Risk Aversion &amp; CAPM</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>Lesson 0009 — 效用理论、风险厌恶与CAPM<br>
+<span style="font-size:1.2rem;font-weight:400;">Utility Theory, Risk Aversion &amp; CAPM</span></h1>
+
+<p>
+到目前为止，我们一直把投资者视为机械的优化者——选择期望收益率最高或方差最低的组合。但真实的人会体验到<span class="en-term">utility</span>（效用）：即财富带来的心理满足感。赚 &pound;100 对穷人来说意义远大于对亿万富翁。本课构建<span class="en-term">expected utility framework</span>（期望效用框架），推导<span class="en-term">risk aversion</span>（风险厌恶）的度量方法，然后利用均值-方差偏好构建<span class="en-term">Capital Asset Pricing Model</span>（资本资产定价模型，CAPM）——这是资产在均衡状态下如何定价的基础理论。
+</p>
+
+<h2>1. 效用函数 / Utility Functions</h2>
+
+<p>
+<span class="en-term">utility function</span>（效用函数）U(w) 将财富 w 映射为一个代表满足感的数值。它需要满足两个自然的要求：
+</p>
+
+<div class="concept-box">
+  <h4>效用的公理</h4>
+  <p><strong>非餍足性（多多益善）：</strong> 对所有 w > 0，U'(w) > 0。财富越多，效用越高。</p>
+  <p><strong>风险厌恶（风险厌恶）：</strong> 对所有 w > 0，U''(w) < 0。效用函数是<span class="en-term">concave</span>（凹函数）。每额外赚一镑带来的效用<em>低于</em>上一镑——这就是<span class="en-term">diminishing marginal utility</span>（边际效用递减）。</p>
+</div>
+
+<p>
+<span class="en-term">Jensen's Inequality</span>（詹森不等式）：对于凹函数 U，随机财富的期望效用小于期望财富的效用：
+</p>
+
+<div class="formula-block">
+  <span class="step">如果 U 是凹函数（U''(w) < 0），那么对任意随机变量 W：</span>
+  <span class="step">E[U(W)] &le; U(E[W])</span>
+  <span class="comment">等号仅在 W 为常数（无风险）或 U 为线性时成立。</span>
+  <span class="result">风险厌恶者偏好确定的金额 E[W]，而不是具有相同期望值的赌博。E[U(W)] < U(E[W]) 意味着赌博的效用更低。</span>
+</div>
+
+<h2>2. 风险厌恶的度量 / Measuring Risk Aversion</h2>
+
+<p>
+<span class="en-term">Arrow-Pratt measures</span>（阿罗-普拉特测度）量化了在给定财富水平下一个人的风险厌恶程度。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>绝对风险厌恶（ARA）：</strong></span>
+  <span class="step">A(w) = &minus;U''(w) / U'(w)</span>
+  <span class="comment">衡量在财富 w 水平下，对固定绝对金额风险的反感程度。</span>
+
+  <span class="step"><strong>相对风险厌恶（RRA）：</strong></span>
+  <span class="step">R(w) = &minus;w · U''(w) / U'(w)</span>
+  <span class="comment">衡量对与财富成比例的风险的反感程度。实际应用中更为常用。</span>
+</div>
+
+<div class="concept-box">
+  <h4>递减绝对风险厌恶（DARA）</h4>
+  <p>如果 A'(w) < 0，投资者具有<span class="en-term">decreasing absolute risk aversion</span>（递减绝对风险厌恶）：越富有，对固定金额的赌博（比如赌 &pound;100）就越不在意。这在经验上是合理的——一个亿万富翁对一个 &pound;100 的损失根本不放在心上，但对一个学生来说则是灾难。</p>
+</div>
+
+<h2>3. 数值示例：证明某函数是风险厌恶的 / Worked Example: Proving a Function is Risk-Averse</h2>
+
+<p>
+取 U(w) = 2w<sup>0.5</sup> &minus; 1，w > 0。证明它是风险厌恶的，并计算 RRA。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：求一阶导数 U'(w)。</strong></span>
+  <span class="step">U(w) = 2w<sup>1/2</sup> &minus; 1</span>
+  <span class="step">U'(w) = 2 · (1/2) · w<sup>1/2 &minus; 1</sup> = w<sup>&minus;1/2</sup></span>
+  <span class="comment">d/dw[w<sup>n</sup>] = n·w<sup>n&minus;1</sup>。这里 n = 1/2，所以 n·w<sup>n&minus;1</sup> = (1/2)·w<sup>&minus;1/2</sup></span>
+  <span class="step">U'(w) = 1 / &radic;w > 0，对所有 w > 0。<strong>非餍足性满足。</strong></span>
+
+  <span class="step"><strong>第二步：求二阶导数 U''(w)。</strong></span>
+  <span class="step">U''(w) = d/dw[w<sup>&minus;1/2</sup>] = (&minus;1/2) · w<sup>&minus;1/2 &minus; 1</sup> = &minus;(1/2) · w<sup>&minus;3/2</sup></span>
+  <span class="step">U''(w) = &minus;1 / (2w<sup>3/2</sup>) < 0，对所有 w > 0。<strong>风险厌恶满足。</strong></span>
+
+  <span class="step"><strong>第三步：计算 ARA。</strong></span>
+  <span class="step">A(w) = &minus;U''(w) / U'(w) = &minus;(&minus;1/(2w<sup>3/2</sup>)) / (1/&radic;w)</span>
+  <span class="step">= [1/(2w<sup>3/2</sup>)] · w<sup>1/2</sup> = 1/(2w)</span>
+  <span class="comment">因为 1/(2w<sup>3/2</sup>) · w<sup>1/2</sup> = 1/(2w<sup>3/2 &minus; 1/2</sup>) = 1/(2w)</span>
+  <span class="step">A'(w) = &minus;1/(2w<sup>2</sup>) < 0。这是<strong>DARA</strong>——越富有的人对固定金额的赌博容忍度越高。</span>
+
+  <span class="step"><strong>第四步：计算 RRA。</strong></span>
+  <span class="step">R(w) = &minus;w · U''(w) / U'(w) = w · A(w) = w · 1/(2w) = 1/2</span>
+  <span class="result">RRA = 1/2，一个常数。U(w) = 2w<sup>0.5</sup> &minus; 1 表现出<strong>CRRA</strong>（constant relative risk aversion，常相对风险厌恶）。</span>
+</div>
+
+<h2>4. CRRA 效用函数 / CRRA Utility Functions</h2>
+
+<p>
+CRRA 效用函数的一般形式为：
+</p>
+
+<div class="formula-block">
+  <span class="step">U(w) = w<sup>1&minus;&gamma;</sup> / (1 &minus; &gamma;)  （&gamma; > 0，&gamma; &ne; 1）</span>
+  <span class="step">特殊情况：当 &gamma; = 1 时，U(w) = ln(w)</span>
+  <span class="comment">这是因为由洛必达法则，lim<sub>&gamma;&rarr;1</sub> w<sup>1&minus;&gamma;</sup>/(1&minus;&gamma;) = ln(w) 。</span>
+
+  <span class="step"><strong>证明 RRA = &gamma;（常数）：</strong></span>
+  <span class="step">U'(w) = w<sup>&minus;&gamma;</sup></span>
+  <span class="comment">d/dw[w<sup>1&minus;&gamma;</sup>/(1&minus;&gamma;)] = (1&minus;&gamma;)w<sup>&minus;&gamma;</sup>/(1&minus;&gamma;) = w<sup>&minus;&gamma;</sup></span>
+  <span class="step">U''(w) = &minus;&gamma; · w<sup>&minus;&gamma;&minus;1</sup></span>
+  <span class="step">R(w) = &minus;w · U''(w) / U'(w) = &minus;w · (&minus;&gamma;·w<sup>&minus;&gamma;&minus;1</sup>) / w<sup>&minus;&gamma;</sup></span>
+  <span class="step">= &minus;w · (&minus;&gamma;·w<sup>&minus;1</sup>) = &gamma;</span>
+  <span class="comment">因为 w<sup>&minus;&gamma;&minus;1</sup> / w<sup>&minus;&gamma;</sup> = w<sup>&minus;1</sup></span>
+
+  <span class="result">对于任意 CRRA 效用函数，RRA = &gamma;。对 ln(w)，RRA = 1。对 2w<sup>0.5</sup>&minus;1 = 2w<sup>1/2</sup>&minus;1（它是 w<sup>1/2</sup>/(1/2) 的线性变换，其中 &gamma;=1/2），RRA = 1/2。</span>
+</div>
+
+<h2>5. 确定性等价 / Certainty Equivalent</h2>
+
+<p>
+<span class="en-term">certainty equivalent</span>（确定性等价）C 是这样一个确定的财富金额：它与一个有风险的赌博提供相同的效用。形式化地：U(C) = E[U(W)]。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>示例：</strong> 一种赌博以等概率支付 &pound;100 或 &pound;0。U(w) = ln(w)。当前财富为 &pound;50。期望效用：</span>
+  <span class="step">E[U(W)] = 0.5·ln(150) + 0.5·ln(50)</span>
+  <span class="step">= 0.5 × 5.0106 + 0.5 × 3.9120 = 2.5053 + 1.9560 = 4.4613</span>
+  <span class="step">现在 ln(50 + C) = 4.4613 &rArr; 50 + C = e<sup>4.4613</sup> = 86.60</span>
+  <span class="result">C = 86.60 &minus; 50 = 36.60。投资者在赌博和确定的 &pound;36.60 之间是无差异的。该赌博的期望值是 &pound;50，所以<strong>风险溢价</strong>（risk premium）= 50 &minus; 36.60 = 13.40——这是投资者为避免风险而愿意支付的金额。</span>
+</div>
+
+<h2>6. 资本资产定价模型（CAPM）/ Capital Asset Pricing Model</h2>
+
+<p>
+CAPM 由 Sharpe（1964）和 Lintner（1965）提出，在以下<span class="en-term">assumptions</span>（假设）下为资产在均衡中定价：
+</p>
+
+<div class="concept-box">
+  <h4>CAPM 假设</h4>
+  <ol>
+    <li>所有投资者都是<span class="en-term">mean-variance optimisers</span>（均值-方差优化者）——他们只关心期望收益率和方差。</li>
+    <li>存在一个<span class="en-term">risk-free asset</span>（无风险资产），收益率为 r（允许以相同利率借贷）。</li>
+    <li><span class="en-term">Homogeneous expectations</span>（同质预期）：所有投资者对未来收益率的分布看法一致。</li>
+    <li>市场无摩擦：无税收、无交易成本、所有资产无限可分。</li>
+    <li>所有投资者持有同一个风险资产的<span class="en-term">market portfolio</span>（市场组合），再搭配无风险借贷。</li>
+  </ol>
+</div>
+
+<p>
+CAPM 的核心结论是<span class="en-term">Security Market Line</span>（证券市场线，SML）：
+</p>
+
+<div class="formula-block">
+  <span class="step">E[R<sub>i</sub>] = r + &beta;<sub>i</sub> · (E[R<sub>M</sub>] &minus; r)</span>
+  <span class="comment">其中：</span>
+  <span class="comment">E[R<sub>i</sub>] = 资产 i 的期望收益率</span>
+  <span class="comment">r = 无风险利率</span>
+  <span class="comment">E[R<sub>M</sub>] = 市场组合的期望收益率</span>
+  <span class="comment">&beta;<sub>i</sub> = Cov(R<sub>i</sub>, R<sub>M</sub>) / Var(R<sub>M</sub>) ——资产 i 的贝塔值（beta）</span>
+  <span class="result">E[R<sub>i</sub>] &minus; r = &beta;<sub>i</sub> · (E[R<sub>M</sub>] &minus; r)。资产的期望超额收益率与其贝塔值成正比。</span>
+</div>
+
+<div class="concept-box">
+  <h4>理解贝塔（Beta）</h4>
+  <p>&beta; = 1：资产与市场同向波动。E[R<sub>i</sub>] = E[R<sub>M</sub>]。</p>
+  <p>&beta; > 1：资产放大市场波动（进攻型/高波动）。期望收益率较高。</p>
+  <p>&beta; 介于 0 和 1：资产抑制市场波动（防御型）。期望收益率较低。</p>
+  <p>&beta; < 0：资产走势与市场相反。实践中少见——黄金有时会表现出这种特征。充当对冲工具。</p>
+  <p>&beta; = 0：E[R<sub>i</sub>] = r——该资产没有系统性风险，只能获得无风险收益。</p>
+</div>
+
+<h3>6.1 证明：市场组合的加权平均贝塔 = 1</h3>
+
+<div class="formula-block">
+  <span class="step"><strong>命题：</strong> 如果市场组合 M 的权重为 &pi;<sub>i</sub>（总和为 1），则 &Sigma; &pi;<sub>i</sub>·&beta;<sub>i</sub> = 1。</span>
+
+  <span class="step"><strong>证明：</strong></span>
+  <span class="step">&Sigma; &pi;<sub>i</sub>·&beta;<sub>i</sub> = &Sigma; &pi;<sub>i</sub> · Cov(R<sub>i</sub>, R<sub>M</sub>) / Var(R<sub>M</sub>)</span>
+  <span class="step">= (1/Var(R<sub>M</sub>)) · &Sigma; &pi;<sub>i</sub> · Cov(R<sub>i</sub>, R<sub>M</sub>)</span>
+  <span class="step">协方差对第一个参数是线性的：&Sigma; &pi;<sub>i</sub>·Cov(R<sub>i</sub>, R<sub>M</sub>) = Cov(&Sigma; &pi;<sub>i</sub>·R<sub>i</sub>, R<sub>M</sub>)</span>
+  <span class="step">但 &Sigma; &pi;<sub>i</sub>·R<sub>i</sub> = R<sub>M</sub>（市场收益率就是各资产收益率的加权和）</span>
+  <span class="step">因此 &Sigma; &pi;<sub>i</sub>·Cov(R<sub>i</sub>, R<sub>M</sub>) = Cov(R<sub>M</sub>, R<sub>M</sub>) = Var(R<sub>M</sub>)</span>
+  <span class="step">所以 &Sigma; &pi;<sub>i</sub>·&beta;<sub>i</sub> = Var(R<sub>M</sub>) / Var(R<sub>M</sub>)</span>
+
+  <span class="result">&Sigma; &pi;<sub>i</sub>·&beta;<sub>i</sub> = 1。所有风险资产的市值加权平均贝塔恰好等于 1。</span>
+</div>
+
+<h2>7. 风险的市场价格 / Market Price of Risk</h2>
+
+<p>
+<span class="en-term">Market Price of Risk</span>（风险的市场价格）是承担每单位总风险能获得的期望超额收益：
+</p>
+
+<div class="formula-block">
+  <span class="step">风险市场价格 = (E[R<sub>M</sub>] &minus; r) / &sigma;<sub>M</sub></span>
+  <span class="comment">这就是市场组合的<span class="en-term">Sharpe ratio</span>（夏普比率）——每单位波动率对应的收益回报。</span>
+  <span class="step">对于 SML 上的任意资产 i：(E[R<sub>i</sub>] &minus; r) / &beta;<sub>i</sub> = E[R<sub>M</sub>] &minus; r</span>
+  <span class="comment">这个比率对所有资产都是一样的。市场只对<em>系统性</em>（不可分散的）风险定价。</span>
+</div>
+
+<h2>8. CAPM 数值示例 / Worked CAPM Example</h2>
+
+<p>
+无风险利率 r = 3%。两种风险资产 A 和 B，面临三种经济状态。假设概率、收益率和方差如下。求市场组合权重，验证贝塔值，并计算风险市场价格。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>已知：</strong></span>
+  <span class="step">状态概率：p<sub>1</sub> = 0.3，p<sub>2</sub> = 0.4，p<sub>3</sub> = 0.3</span>
+  <span class="step">资产 A 收益率：R<sub>A1</sub> = 15%，R<sub>A2</sub> = 10%，R<sub>A3</sub> = 5%</span>
+  <span class="step">资产 B 收益率：R<sub>B1</sub> = 5%，R<sub>B2</sub> = 10%，R<sub>B3</sub> = 15%</span>
+
+  <span class="step"><strong>第一步：期望收益率。</strong></span>
+  <span class="step">E[R<sub>A</sub>] = 0.3(15) + 0.4(10) + 0.3(5) = 4.5 + 4.0 + 1.5 = 10%</span>
+  <span class="step">E[R<sub>B</sub>] = 0.3(5) + 0.4(10) + 0.3(15) = 1.5 + 4.0 + 4.5 = 10%</span>
+
+  <span class="step"><strong>第二步：方差。</strong></span>
+  <span class="step">Var[R<sub>A</sub>] = 0.3(15&minus;10)<sup>2</sup> + 0.4(10&minus;10)<sup>2</sup> + 0.3(5&minus;10)<sup>2</sup></span>
+  <span class="step">= 0.3(25) + 0.4(0) + 0.3(25) = 7.5 + 0 + 7.5 = 15（%<sup>2</sup>）</span>
+  <span class="step">Var[R<sub>B</sub>] = 0.3(5&minus;10)<sup>2</sup> + 0.4(10&minus;10)<sup>2</sup> + 0.3(15&minus;10)<sup>2</sup> = 0.3(25) + 0.4(0) + 0.3(25) = 15（%<sup>2</sup>）</span>
+
+  <span class="step"><strong>第三步：协方差。</strong></span>
+  <span class="step">Cov(R<sub>A</sub>, R<sub>B</sub>) = 0.3(5)(&minus;5) + 0.4(0)(0) + 0.3(&minus;5)(5)</span>
+  <span class="comment">各状态下的 (R<sub>A</sub>&minus;E[R<sub>A</sub>])(R<sub>B</sub>&minus;E[R<sub>B</sub>])：(5)(&minus;5)，(0)(0)，(&minus;5)(5)</span>
+  <span class="step">= 0.3(&minus;25) + 0.4(0) + 0.3(&minus;25) = &minus;7.5 + 0 &minus; 7.5 = &minus;15（%<sup>2</sup>）</span>
+
+  <span class="step"><strong>第四步：相关系数。</strong></span>
+  <span class="step">&rho; = Cov/(&sigma;<sub>A</sub>&sigma;<sub>B</sub>) = &minus;15 / (&radic;15 · &radic;15) = &minus;15/15 = &minus;1</span>
+  <span class="comment">A 和 B 完全负相关——它们是彼此的镜像。</span>
+
+  <span class="step"><strong>第五步：最小方差组合。</strong></span>
+  <span class="step">x* = (V<sub>B</sub> &minus; C) / (V<sub>A</sub> + V<sub>B</sub> &minus; 2C)</span>
+  <span class="step">= (15 &minus; (&minus;15)) / (15 + 15 &minus; 2(&minus;15)) = 30 / (30 + 30) = 30/60 = 0.5</span>
+  <span class="step">组合方差：(0.5)<sup>2</sup>(15) + (0.5)<sup>2</sup>(15) + 2(0.5)(0.5)(&minus;15) = 3.75 + 3.75 &minus; 7.5 = 0</span>
+  <span class="result">这两种完全负相关的资产，按 50-50 比例组合后，方差恰好为零。这就是市场组合 M，E[R<sub>M</sub>] = 10%，&sigma;<sub>M</sub> = 0%。</span>
+
+  <span class="step"><strong>第六步：风险市场价格。</strong></span>
+  <span class="step">(E[R<sub>M</sub>] &minus; r) / &sigma;<sub>M</sub> = (10% &minus; 3%) / 0 = 无定义（无穷大）。</span>
+  <span class="comment">在实践中，这样完美的负相关并不存在。一个更实际的例子会有不完全相关，从而 &sigma;<sub>M</sub> > 0，风险市场价格也是有限的。</span>
+  <span class="result">假设更实际的 &sigma;<sub>M</sub> = 12%：风险市场价格 = 7%/12% = 0.583。每承担 1% 的市场波动率，市场会给你 0.583% 的超额收益。</span>
+</div>
+
+<h2>9. 有效市场假说（EMH）/ Efficient Markets Hypothesis</h2>
+
+<p>
+<span class="en-term">Efficient Markets Hypothesis</span>（有效市场假说）由 Eugene Fama（1970）提出，认为资产价格已充分反映所有可得信息。它有三种形式：
+</p>
+
+<div class="concept-box">
+  <h4>EMH 的三种形式</h4>
+  <p><strong>弱式有效（Weak Form）：</strong> 价格已充分反映所有<span class="en-term">historical prices and trading volume</span>（历史价格和交易量）中包含的信息。<span class="en-term">Technical analysis</span>（技术分析）无法持续获得超额收益。如果你能通过看历史价格图来预测明天的价格，那么这个市场连弱式有效都还不是。</p>
+  <p><strong>半强式有效（Semi-Strong Form）：</strong> 价格已反映所有<span class="en-term">publicly available information</span>（所有公开信息），包括财务报表、新闻公告、经济数据。<span class="en-term">Fundamental analysis</span>（基本面分析）无法持续打败市场。公司发布盈利公告的那一刻，股价会瞬间调整到位。</p>
+  <p><strong>强式有效（Strong Form）：</strong> 价格已反映<span class="en-term">all information</span>（所有信息），包括<span class="en-term">insider information</span>（内幕信息）。即使是公司内部人士也无法获得超额收益。这是最极端的形式——现实证据显示内部人士确实能获取异常收益，因此强式有效通常被认为不成立。</p>
+</div>
+
+<h2>10. 小测验 / Quiz</h2>
+
+<div class="quiz-block">
+  <h4>问题 1</h4>
+  <p class="question">对于 U(w) = ln(w)，判断 ARA 是递减、恒定还是递增。</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 恒定 ARA（CARA）：A(w) 在所有财富水平下相同</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">B. 递减 ARA（DARA）：A(w) 随财富增加而下降</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">C. 递增 ARA（IARA）：A(w) 随财富增加而上升</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. ARA 对 ln(w) 来说无定义</div>
+  <div class="explanation" id="q1-expl" style="display:none;">
+    <strong>正确：B。</strong> U'(w) = 1/w，U''(w) = &minus;1/w<sup>2</sup>。A(w) = &minus;(&minus;1/w<sup>2</sup>)/(1/w) = 1/w。随着 w 增加，A(w) = 1/w 下降。一个富有的人（w = 1,000,000）的 ARA = 0.000001——对小的绝对赌博几乎风险中性。一个穷人（w = 100）的 ARA = 0.01。这就是 DARA。注意：ln(w) 具有 CRRA（=1），而非 CARA。
+  </div>
+  <button onclick="var e=document.getElementById('q1-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="quiz-block">
+  <h4>问题 2</h4>
+  <p class="question">某资产相对市场的 &beta; = 1.5。这意味着什么？</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 该资产的期望收益率是无风险利率的 1.5 倍</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 该资产的总风险是市场的 1.5 倍</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">C. 当市场的超额收益率变化 1% 时，该资产的超额收益率平均变化 1.5%</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 该资产的风险低于市场</div>
+  <div class="explanation" id="q2-expl" style="display:none;">
+    <strong>正确：C。</strong> 根据 SML：E[R<sub>i</sub>] &minus; r = &beta;<sub>i</sub>(E[R<sub>M</sub>] &minus; r)。贝塔衡量的是资产的超额收益率对市场超额收益率的敏感度。贝塔为 1.5 意味着该资产是"进攻型"的——它会将市场波动放大 50%。选项 A 误解了 SML 公式。选项 B 错误，因为贝塔衡量的是系统性风险，而非总风险（总风险 = 系统性风险 + 特质风险）。选项 D 与正确答案相反：&beta; > 1 意味着比市场风险更高。
+  </div>
+  <button onclick="var e=document.getElementById('q2-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="quiz-block">
+  <h4>问题 3</h4>
+  <p class="question">根据 EMH，哪种形式说明技术分析是无用的？</p>
+  <div class="option correct" onclick="this.classList.toggle('selected')">A. 弱式有效——历史价格形态已经包含在价格中了</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 半强式有效——所有公开信息已经在价格中反映了</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">C. 强式有效——即使是内幕信息也无法帮你获利</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 弱式和半强式都可以</div>
+  <div class="explanation" id="q3-expl" style="display:none;">
+    <strong>正确：A。</strong> 弱式 EMH 说价格已经反映了所有历史价格和成交量数据，而这正是技术分析所依赖的信息。因此，看图表无法产生超额收益。半强式则更进一步，认为基本面分析同样无效。强式说即使内幕交易也无法获得超额收益。虽然半强式也隐含着技术分析是无效的（因为它包含了弱式），但弱式的定义特征是专门针对技术分析的。
+  </div>
+  <button onclick="var e=document.getElementById('q3-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="summary">
+  <h4>核心公式 — Lesson 0009</h4>
+  <ul>
+    <li><strong>风险厌恶条件：</strong> U'(w) > 0，U''(w) < 0 对所有 w > 0</li>
+    <li><strong>绝对风险厌恶 ARA：</strong> A(w) = &minus;U''(w) / U'(w)</li>
+    <li><strong>相对风险厌恶 RRA：</strong> R(w) = &minus;w · U''(w) / U'(w)</li>
+    <li><strong>CRRA 效用函数：</strong> U(w) = w<sup>1&minus;&gamma;</sup>/(1&minus;&gamma;)，RRA = &gamma;。特殊：ln(w)，RRA = 1</li>
+    <li><strong>证券市场线（CAPM）：</strong> E[R<sub>i</sub>] = r + &beta;<sub>i</sub>(E[R<sub>M</sub>] &minus; r)</li>
+    <li><strong>贝塔：</strong> &beta;<sub>i</sub> = Cov(R<sub>i</sub>, R<sub>M</sub>) / Var(R<sub>M</sub>)</li>
+    <li><strong>市场的加权平均贝塔 = 1：</strong> &Sigma; &pi;<sub>i</sub>&beta;<sub>i</sub> = 1</li>
+    <li><strong>风险市场价格：</strong> (E[R<sub>M</sub>] &minus; r) / &sigma;<sub>M</sub></li>
+  </ul>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="/lessons/0008-stochastic-portfolio.html">Lesson 0008：随机利率与投资组合理论 / Random Rates &amp; Portfolio Theory</a>
+  <a class="toc" href="/">目录 / Table of Contents</a>
+  <a class="next" href="#">课程结束 / End of Series</a>
+</nav>
+
+<div class="ask-agent">
+  <strong>向你的教学助手提问</strong><br>
+  詹森不等式如何与风险厌恶挂钩还不清楚？想用另一个效用函数练习计算 ARA/RRA？不确定为什么加权平均贝塔一定等于 1？尽管提问——每一个推导的每一步都可以重新讲解。
+</div>
+
+</body>
+</html>

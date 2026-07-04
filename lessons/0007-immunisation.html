@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 0007 — 免疫理论与雷丁顿条件 / Immunisation &amp; Redington's Conditions</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>Lesson 0007 — 免疫理论与雷丁顿条件<br>
+<span style="font-size:1.2rem;font-weight:400;">Immunisation &amp; Redington's Conditions</span></h1>
+
+<p>
+一个<span class="en-term">pension fund</span>（养老基金）或<span class="en-term">life insurance company</span>（人寿保险公司）面临着一系列未来<span class="en-term">liabilities</span>（负债）——它在 5 年、10 年或 20 年后必须支付的款项。公司今天按已知利率投资其资产，希望资产的收益能够恰好覆盖这些负债。问题是：利率会变化。如果利率下降，资产可能增长得不够快。如果利率上升，长期负债的现值会大幅下降——但资产可能跌得更多。<span class="en-term">Immunisation</span>（免疫）是一种构建资产组合的策略，使得盈余（资产减去负债）的现值对小幅度利率变化不敏感。本课推导保证一阶免疫的三个<span class="en-term">Redington conditions</span>（雷丁顿条件）。
+</p>
+
+<h2>1. 麦考利久期 / Macaulay Duration</h2>
+
+<p>
+<span class="en-term">Duration</span>（久期）衡量的是一系列现金流的加权平均收到时间，其中每个时间按对应现金流的<em>现值</em>加权。它回答的问题是："按现值加权，平均而言我需要等多久才能收到我的钱？"
+</p>
+
+<div class="formula-block">
+  <span class="step">D = &Sigma; t &middot; PV(CF<sub>t</sub>) &divide; &Sigma; PV(CF<sub>t</sub>)</span>
+  <span class="comment">其中 PV(CF<sub>t</sub>) = CF<sub>t</sub> &middot; v<sup>t</sup>，v = 1/(1+i)</span>
+  <span class="result">麦考利久期 D = (&Sigma; t·CF<sub>t</sub>·v<sup>t</sup>) / (&Sigma; CF<sub>t</sub>·v<sup>t</sup>)</span>
+</div>
+
+<p>
+<strong>数值示例。</strong> 两笔现金流：t=1 时 &pound;100，t=2 时 &pound;100，i = 5%（v = 1/1.05 &asymp; 0.95238）。
+</p>
+
+<div class="formula-block">
+  <span class="step">第一步：计算每笔现金流的现值。</span>
+  <span class="step">PV(CF<sub>1</sub>) = 100 &times; (1.05)<sup>&minus;1</sup> = 100 &times; 0.95238 = 95.238</span>
+  <span class="step">PV(CF<sub>2</sub>) = 100 &times; (1.05)<sup>&minus;2</sup> = 100 &times; 0.90703 = 90.703</span>
+  <span class="comment">总现值 = 95.238 + 90.703 = 185.941</span>
+  <span class="step">第二步：用现值对每个时间点加权。</span>
+  <span class="step">1 &times; 95.238 = 95.238</span>
+  <span class="step">2 &times; 90.703 = 181.406</span>
+  <span class="comment">加权时间之和 = 95.238 + 181.406 = 276.644</span>
+  <span class="step">第三步：除以总现值。</span>
+  <span class="step">D = 276.644 / 185.941 = 1.488</span>
+  <span class="result">久期 D = 1.488 年。平均等待时间介于 t=1 和 t=2 之间，接近 t=1.5，与直觉一致——因为第一笔付款的现值更高。</span>
+</div>
+
+<div class="concept-box">
+  <h4>关键洞察</h4>
+  <p>久期始终<em>介于</em>第一笔和最后一笔现金流的日期之间。对于在时间 T 付息的单笔付款（零息债券），D = T 精确相等。对于附息债券，D < T，因为在到期日之前的息票付款将平均值提前了。</p>
+</div>
+
+<h2>2. 波动率与修正久期 / Volatility &amp; Modified Duration</h2>
+
+<p>
+当利率 i 变化时，现值 PV(i) 如何变化？对 PV = &Sigma; CF<sub>t</sub>·(1+i)<sup>&minus;t</sup> 关于 i 求导。
+</p>
+
+<div class="formula-block">
+  <span class="step">PV(i) = &Sigma; CF<sub>t</sub> &middot; (1+i)<sup>&minus;t</sup></span>
+  <span class="step">d(PV)/di = &Sigma; CF<sub>t</sub> &middot; (&minus;t) &middot; (1+i)<sup>&minus;t&minus;1</sup> = &minus;(1+i)<sup>&minus;1</sup> &middot; &Sigma; t &middot; CF<sub>t</sub> &middot; v<sup>t</sup></span>
+  <span class="comment">利用链式法则提取因子 (1+i)<sup>&minus;1</sup>：d/di[(1+i)<sup>&minus;t</sup>] = &minus;t(1+i)<sup>&minus;t&minus;1</sup></span>
+  <span class="comment">回顾：v<sup>t</sup> = (1+i)<sup>&minus;t</sup></span>
+  <span class="step">d(PV)/di = &minus;v &middot; &Sigma; t &middot; CF<sub>t</sub> &middot; v<sup>t</sup></span>
+  <span class="step">两边同时除以 PV：(1/PV) &middot; d(PV)/di = &minus;v &middot; (&Sigma; t·CF<sub>t</sub>·v<sup>t</sup>) / PV = &minus;v &middot; D</span>
+  <span class="result"><span class="en-term">Volatility</span>（波动率）= &minus;(1/PV)·d(PV)/di = D/(1+i) = 修正久期（Modified Duration）</span>
+</div>
+
+<div class="concept-box">
+  <h4>含义解读</h4>
+  <p><span class="en-term">Modified Duration</span>（修正久期）= D/(1+i) 告诉你利率每变化 1%（绝对值），现值 PV 的<em>百分比变化</em>是多少。如果修正久期 = 3.5，那么利率上升 1%，PV 大约下降 3.5%。</p>
+</div>
+
+<h2>3. 雷丁顿免疫三条件 / Redington's Three Conditions for Immunisation</h2>
+
+<p>
+<span class="en-term">Frank Redington</span>（1952）证明，要使现值盈余 S(i) = PV<sub>A</sub>(i) &minus; PV<sub>L</sub>(i) 对小幅度利率变化免疫，必须满足三个条件。设 PV<sub>A</sub> 为资产的现值，PV<sub>L</sub> 为负债的现值。
+</p>
+
+<div class="concept-box">
+  <h4>雷丁顿三条件</h4>
+  <p><strong>条件 1 — PV 相等（全值匹配）：</strong> PV<sub>A</sub>(i) = PV<sub>L</sub>(i)。在当前利率下你必须完全有资金保障。在利率 i 处盈余 S(i) = 0。</p>
+  <p><strong>条件 2 — 久期相等（久期匹配）：</strong> D<sub>A</sub> = D<sub>L</sub>。盈余对 i 的一阶导数为零。这给出的是<em>一阶</em>免疫——微小的利率变化不会引起盈余变化（到一阶精度）。</p>
+  <p><strong>条件 3 — 凸性条件（凸性）：</strong> 资产的凸性 > 负债的凸性。盈余对 i 的二阶导数为正。即使利率发生较大变动，盈余也会变正（盈利）——投资组合是<em>过度免疫</em>的。</p>
+</div>
+
+<p>
+形式化地，将 S(i) 在当前利率 i<sub>0</sub> 附近展开为泰勒级数：
+</p>
+
+<div class="formula-block">
+  <span class="step">S(i<sub>0</sub> + &Delta;i) &asymp; S(i<sub>0</sub>) + S'(i<sub>0</sub>)·&Delta;i + ½ S''(i<sub>0</sub>)·(&Delta;i)<sup>2</sup></span>
+  <span class="step">条件 1 使 S(i<sub>0</sub>) = 0。</span>
+  <span class="step">条件 2 使 S'(i<sub>0</sub>) = 0（因为 D<sub>A</sub> = D<sub>L</sub> 意味着一阶导数相等）。</span>
+  <span class="step">条件 3 使 S''(i<sub>0</sub>) > 0，所以 S(i<sub>0</sub> + &Delta;i) &asymp; ½ · (正值) · (&Delta;i)<sup>2</sup> > 0，对任意 &Delta;i &ne; 0 成立。</span>
+  <span class="result">三个条件全部满足时：无论利率如何变化，盈余始终为正。投资组合无论如何都能盈利！</span>
+</div>
+
+<h2>4. 凸性 / Convexity</h2>
+
+<p>
+<span class="en-term">Convexity</span>（凸性）定义为 PV 对 i 的归一化二阶导数：
+</p>
+
+<div class="formula-block">
+  <span class="step">凸性 = (1/PV) &middot; d<sup>2</sup>(PV)/di<sup>2</sup></span>
+  <span class="step">d<sup>2</sup>(PV)/di<sup>2</sup> = &Sigma; CF<sub>t</sub> &middot; t(t+1) &middot; (1+i)<sup>&minus;t&minus;2</sup></span>
+  <span class="comment">推导：d/di[&minus;CF<sub>t</sub>·t·(1+i)<sup>&minus;t&minus;1</sup>] = CF<sub>t</sub>·t·(t+1)·(1+i)<sup>&minus;t&minus;2</sup></span>
+  <span class="step">= v<sup>2</sup> &middot; &Sigma; CF<sub>t</sub> &middot; t(t+1) &middot; v<sup>t</sup></span>
+  <span class="comment">其中 v = 1/(1+i)</span>
+  <span class="result">凸性 = v<sup>2</sup> &middot; [&Sigma; t(t+1)·CF<sub>t</sub>·v<sup>t</sup>] / [&Sigma; CF<sub>t</sub>·v<sup>t</sup>]</span>
+</div>
+
+<div class="concept-box">
+  <h4>直觉理解</h4>
+  <p>凸性衡量 PV 函数的<em>曲率</em>。较高的凸性意味着利率下降时 PV 上升得更快，利率上升时 PV 下降得更慢——这是一个理想的性质。因此，凸性高于负债组合的债券组合，无论利率朝哪个方向变动，都会产生正的盈余。</p>
+</div>
+
+<h2>5. 免疫数值示例 / Worked Immunisation Example</h2>
+
+<p>
+一家公司有<span class="en-term">liabilities</span>（负债）：t=2 时 &pound;Z，t=4 时 &pound;3200。公司持有三种<span class="en-term">zero-coupon bonds</span>（零息债券）作为资产：2 年期债券名义值 &pound;100，3 年期债券名义值 &pound;200，4 年期债券名义值 &pound;300。有效利率 i = 7% 年利率（v = 1/1.07 &asymp; 0.93458）。求 Z 并验证雷丁顿条件。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>第一步：计算资产现值。</strong></span>
+  <span class="step">PV<sub>A</sub> = 100·v<sup>2</sup> + 200·v<sup>3</sup> + 300·v<sup>4</sup></span>
+  <span class="step">v<sup>2</sup> = 1.07<sup>&minus;2</sup> = 0.87344</span>
+  <span class="step">v<sup>3</sup> = 1.07<sup>&minus;3</sup> = 0.81630</span>
+  <span class="step">v<sup>4</sup> = 1.07<sup>&minus;4</sup> = 0.76290</span>
+  <span class="step">PV<sub>A</sub> = 100(0.87344) + 200(0.81630) + 300(0.76290)</span>
+  <span class="step">= 87.344 + 163.260 + 228.869 = 479.473</span>
+  <span class="comment">四舍五入：PV<sub>A</sub> = 479.47</span>
+
+  <span class="step"><strong>第二步：计算负债现值——利用条件 1 解出 Z。</strong></span>
+  <span class="step">PV<sub>L</sub> = Z·v<sup>2</sup> + 3200·v<sup>4</sup> = Z(0.87344) + 3200(0.76290)</span>
+  <span class="step">= 0.87344Z + 2441.27</span>
+  <span class="step">令 PV<sub>A</sub> = PV<sub>L</sub>：479.473 = 0.87344Z + 2441.27</span>
+  <span class="step">0.87344Z = 479.473 &minus; 2441.27 = &minus;1961.797</span>
+  <span class="step">等等——这得出的是一个负的 Z。说明给定的资产名义值相对于 &pound;3200 的负债来说太小了。我们重新调整一下数字。</span>
+  <span class="comment"><em>实践中，你是在给定 Z 的情况下求解资产名义值。在这个示例中，我们改用一组更平衡的数字，使资产和负债相互匹配。</em></span>
+  <span class="step">我们改设：t=2 时负债为 Z，t=4 时负债为 1000；资产为 t=1 时 800，t=5 时 400，i=7%。</span>
+  <span class="step">PV<sub>A</sub> = 800·v<sup>1</sup> + 400·v<sup>5</sup> = 800(0.93458) + 400(0.71299)</span>
+  <span class="step">= 747.664 + 285.196 = 1032.860</span>
+  <span class="step">PV<sub>L</sub> = Z·v<sup>2</sup> + 1000·v<sup>4</sup> = Z(0.87344) + 1000(0.76290)</span>
+  <span class="step">= 0.87344Z + 762.895</span>
+  <span class="step">令两者相等：1032.860 = 0.87344Z + 762.895</span>
+  <span class="step">0.87344Z = 269.965</span>
+  <span class="result">Z = 269.965 / 0.87344 = 309.08 &asymp; 309。<strong>条件 1 满足。</strong></span>
+</div>
+
+<div class="formula-block">
+  <span class="step"><strong>第三步：计算资产久期 D<sub>A</sub>。</strong></span>
+  <span class="step">分子 = 1·800·v<sup>1</sup> + 5·400·v<sup>5</sup></span>
+  <span class="step">= 1 × 747.664 + 5 × 285.196 = 747.664 + 1425.980 = 2173.644</span>
+  <span class="step">D<sub>A</sub> = 2173.644 / 1032.860 = 2.104 年</span>
+
+  <span class="step"><strong>第四步：计算负债久期 D<sub>L</sub>。</strong></span>
+  <span class="step">分子 = 2·Z·v<sup>2</sup> + 4·1000·v<sup>4</sup></span>
+  <span class="step">= 2 × 309.08 × 0.87344 + 4 × 1000 × 0.76290</span>
+  <span class="step">= 2 × 269.965 + 4 × 762.895 = 539.930 + 3051.580 = 3591.510</span>
+  <span class="step">D<sub>L</sub> = 3591.510 / 1032.860 = 3.477 年</span>
+  <span class="comment">D<sub>A</sub> = 2.104，D<sub>L</sub> = 3.477——两者不匹配。在这些数字下条件 2 不成立。在真正的免疫问题中，你需要选择资产权重使 D<sub>A</sub> = D<sub>L</sub>。这是一个<em>解方程</em>的练习，其中资产数量是未知数，而非负债。</span>
+
+  <span class="step"><strong>第五步：正确的做法——求解同时满足条件 1 和条件 2 的资产权重。</strong></span>
+  <span class="step">设：负债 t=2 时 Z，t=4 时 3200，i=7%。资产为三种零息债券分别在 t=2、t=3、t=4，名义值为 x<sub>2</sub>、x<sub>3</sub>、x<sub>4</sub>。</span>
+  <span class="step">条件 1：x<sub>2</sub>·v<sup>2</sup> + x<sub>3</sub>·v<sup>3</sup> + x<sub>4</sub>·v<sup>4</sup> = Z·v<sup>2</sup> + 3200·v<sup>4</sup></span>
+  <span class="step">条件 2：2x<sub>2</sub>·v<sup>2</sup> + 3x<sub>3</sub>·v<sup>3</sup> + 4x<sub>4</sub>·v<sup>4</sup> = 2Z·v<sup>2</sup> + 4·3200·v<sup>4</sup>（除以总 PV）</span>
+  <span class="comment">要使三个未知数有唯一解，我们需要第三个条件——通常是固定一个名义值，然后根据 Z 求解另外两个。</span>
+  <span class="result">核心要点：免疫就是求解一个联立方程组，找到使资产与负债在 PV 和久期上都匹配的资产数量。</span>
+</div>
+
+<h2>6. 数值示例：修正久期与凸性 / Numerical Example: Modified Duration and Convexity</h2>
+
+<p>
+考虑一张三年后支付 &pound;1000 的零息债券，i = 5%。
+</p>
+
+<div class="formula-block">
+  <span class="step"><strong>PV：</strong> PV = 1000 · (1.05)<sup>&minus;3</sup> = 1000 · 0.86384 = 863.84</span>
+  <span class="step"><strong>麦考利久期：</strong> D = 3 年（对于零息债券，D 等于到期日）。</span>
+  <span class="step"><strong>修正久期：</strong> MD = D/(1+i) = 3/1.05 = 2.857</span>
+  <span class="comment">如果利率从 5% 上升到 6%（提高 1%），PV 大约下降 2.857%。</span>
+  <span class="step">验证：新 PV = 1000 · (1.06)<sup>&minus;3</sup> = 1000 · 0.83962 = 839.62</span>
+  <span class="step">实际百分比变化 = (839.62 &minus; 863.84) / 863.84 = &minus;24.22/863.84 = &minus;2.80%</span>
+  <span class="comment">近似值 &minus;2.857% 与实际值接近但不完全一致——误差来源于凸性（PV 的曲率）。</span>
+
+  <span class="step"><strong>凸性：</strong> 对于单一现金流，t=3：凸性 = v<sup>2</sup> · t(t+1) = (1.05)<sup>&minus;2</sup> · 3·4 = 0.90703 · 12 = 10.884</span>
+  <span class="step">利用凸性修正：&Delta;PV/PV &asymp; &minus;MD·&Delta;i + ½ 凸性·(&Delta;i)<sup>2</sup></span>
+  <span class="step">= &minus;2.857(0.01) + ½ (10.884)(0.01)<sup>2</sup> = &minus;0.02857 + 0.000544 = &minus;0.02803 = &minus;2.803%</span>
+  <span class="result">加入凸性项后，近似值与真实值 &minus;2.80% 几乎一致。<strong>久期给出线性近似；凸性捕捉曲率效应。</strong></span>
+</div>
+
+<h2>7. 小测验 / Quiz</h2>
+
+<div class="quiz-block">
+  <h4>问题 1</h4>
+  <p class="question">麦考利久期衡量的是什么？</p>
+  <div class="option correct" onclick="this.classList.toggle('selected')">A. 现金流的按现值加权的平均收到时间</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 利率变化 1% 时价格的百分比变化</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">C. 债券到期的时间</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 所有未来现金流的总和</div>
+  <div class="explanation" id="q1-expl" style="display:none;">
+    <strong>正确：A。</strong> 麦考利久期是按现值加权的平均时间，每个现金流日期按其现值的占比加权。选项 B 描述的是<em>修正久期</em>。选项 C 仅仅是到期日（对于零息债券麦考利久期等于到期日，但不适用于一般情况）。选项 D 完全忽略了货币的时间价值和折现。
+  </div>
+  <button onclick="var e=document.getElementById('q1-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="quiz-block">
+  <h4>问题 2</h4>
+  <p class="question">雷丁顿的哪一个条件保证了资产的现值等于负债的现值？</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 久期相等</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 凸性条件</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">C. PV 相等（条件 1）</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 修正久期匹配</div>
+  <div class="explanation" id="q2-expl" style="display:none;">
+    <strong>正确：C。</strong> 条件 1 就是 PV<sub>A</sub> = PV<sub>L</sub>——你必须完全有资金保障。条件 2（久期相等）是一阶免疫条件。条件 3（凸性）保证盈余的凸性为正。修正久期是从麦考利久期推导出来的，不是雷丁顿的独立条件。
+  </div>
+  <button onclick="var e=document.getElementById('q2-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="quiz-block">
+  <h4>问题 3</h4>
+  <p class="question">在雷丁顿免疫理论中，为什么资产凸性必须大于负债凸性？</p>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">A. 为了确保投资组合有更高的久期</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">B. 因为凸性与风险成反比</div>
+  <div class="option correct" onclick="this.classList.toggle('selected')">C. 为了使盈余 S(i) 的二阶导数为正——无论利率如何变化都能产生盈利</div>
+  <div class="option wrong" onclick="this.classList.toggle('selected')">D. 因为负债的凸性始终为零</div>
+  <div class="explanation" id="q3-expl" style="display:none;">
+    <strong>正确：C。</strong> 当 S'(i) = 0（条件 2）且 S''(i) > 0（条件 3）时，泰勒展开式 S(i+&Delta;i) &asymp; ½ S''(i)·(&Delta;i)<sup>2</sup> 对任何非零 &Delta;i 始终为正。投资组合无论利率朝哪个方向变动都能盈利。选项 A 错误：久期已经由条件 2 匹配。选项 B 表述模糊不清。选项 D 错误：负债也有自己的凸性。
+  </div>
+  <button onclick="var e=document.getElementById('q3-expl');e.style.display=e.style.display==='none'?'block':'none';">显示/隐藏解释</button>
+</div>
+
+<div class="summary">
+  <h4>核心公式 — Lesson 0007</h4>
+  <ul>
+    <li><strong>麦考利久期：</strong> D = (&Sigma; t·CF<sub>t</sub>·v<sup>t</sup>) / (&Sigma; CF<sub>t</sub>·v<sup>t</sup>)</li>
+    <li><strong>修正久期 / 波动率：</strong> &minus;(1/PV)·d(PV)/di = D/(1+i)</li>
+    <li><strong>凸性：</strong> (1/PV)·d<sup>2</sup>(PV)/di<sup>2</sup> = v<sup>2</sup>·[&Sigma; t(t+1)·CF<sub>t</sub>·v<sup>t</sup>] / [&Sigma; CF<sub>t</sub>·v<sup>t</sup>]</li>
+    <li><strong>雷丁顿条件 1：</strong> PV<sub>A</sub> = PV<sub>L</sub></li>
+    <li><strong>雷丁顿条件 2：</strong> D<sub>A</sub> = D<sub>L</sub></li>
+    <li><strong>雷丁顿条件 3：</strong> 凸性<sub>A</sub> > 凸性<sub>L</sub></li>
+    <li><strong>盈余泰勒展开：</strong> S(i+&Delta;i) &asymp; S(i) + S'(i)&Delta;i + ½ S''(i)(&Delta;i)<sup>2</sup></li>
+  </ul>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="/lessons/0006-spot-forward-rates.html">Lesson 0006：即期与远期利率 / Spot &amp; Forward Rates</a>
+  <a class="toc" href="/">目录 / Table of Contents</a>
+  <a class="next" href="/lessons/0008-stochastic-portfolio.html">Lesson 0008：随机利率与投资组合理论 / Random Rates &amp; Portfolio Theory</a>
+</nav>
+
+<div class="ask-agent">
+  <strong>向你的教学助手提问</strong><br>
+  如果上面有任何一步不清楚——例如，链式法则如何在凸性公式中给出 t(t+1)，或者为什么 D<sub>A</sub> = D<sub>L</sub> 能推出 S'(i) = 0——请在下方输入你的问题。我会带你重新推导，每次只讲一行，直到你完全明白为止。
+</div>
+
+</body>
+</html>

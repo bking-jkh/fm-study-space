@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 4 课：贷款还款计划表 / Loan Repayment Schedules</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>第 4 课：贷款还款计划表<br>&#8203;<small style="font-size:1.1rem;">Loan Repayment Schedules / 贷款摊销表</small></h1>
+
+<p>
+当你借钱时，贷款方必须清楚地告诉你每期还款中多少钱是利息、多少钱是本金。
+<span class="en-term">贷款计划表（loan schedule / 贷款摊销表）</span>把每一期还款拆成两部分：
+<span class="en-term">利息（interest）</span>和<span class="en-term">本金偿还（capital repayment）</span>。
+利息部分随时间推移逐渐减少，而本金部分逐渐增大：早期还款主要是还利息，后期还款主要是还本金。
+本课教你如何从头构建一张完整的摊销表、在利率变化后重建表格，以及根据表中某一行反向推算还款年份。
+</p>
+
+<h2>1. 基本方程 / The Fundamental Equation</h2>
+
+<p>
+假设你借了一笔<span class="en-term">贷款本金（loan amount）</span><b>L</b>，分 <b>n</b> 年等额偿还，
+每年末支付金额为 <b>X</b>，首次还款在一年后。<span class="en-term">实际年利率（effective annual interest rate）</span>为 <b>i</b>。
+</p>
+
+<div class="concept-box">
+<h4>核心思路</h4>
+<p>
+贷款今天的价值必须等于所有未来还款的现值。由于每年还款金额相等且在年末支付，它们构成一个
+<span class="en-term">期末年金（annuity-immediate）</span>：
+</p>
+<p><b>L = X &middot; a<sub>n&#172;|</sub></b> &#8196;&#8658;&#8196;
+<b>X = L / a<sub>n&#172;|</sub></b></p>
+<p>这一个方程就驱动了摊销表中的每一个数字。</p>
+</div>
+
+<h2>2. 贷款摊销表的列 / Loan Schedule Columns</h2>
+
+<p>摊销表每一行恰好有五列。我们标注如下：</p>
+
+<table>
+<thead>
+<tr><th>年份 <i>k</i></th><th>未偿还贷款<br>（年初）</th><th>年还款额<br><i>X</i></th><th>利息部分<br><i>I<sub>k</sub></i></th><th>本金部分<br><i>C<sub>k</sub></i></th><th>未偿还贷款<br>（年末）</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>L</td><td>X</td><td>i &middot; L</td><td>X &minus; I<sub>1</sub></td><td>L &minus; C<sub>1</sub></td></tr>
+<tr><td>2</td><td>L &minus; C<sub>1</sub></td><td>X</td><td>i &middot; (L &minus; C<sub>1</sub>)</td><td>X &minus; I<sub>2</sub></td><td>(L &minus; C<sub>1</sub>) &minus; C<sub>2</sub></td></tr>
+<tr><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td><td>&vellip;</td></tr>
+<tr><td><i>n</i></td><td>C<sub>n</sub></td><td>X</td><td>i &middot; C<sub>n</sub></td><td>X &minus; I<sub>n</sub></td><td>0</td></tr>
+</tbody>
+</table>
+
+<p>每一行有两个核心关系：</p>
+
+<div class="formula-block">
+<span class="step">第 1 步 —— 利息部分：I<sub>k</sub> = i &times;（第 k 年年初的未偿还贷款余额）</span>
+<span class="comment">利息按每年开始时所欠的本金计算，即在你还没还款之前的债务余额。</span>
+<span class="step">第 2 步 —— 本金部分：C<sub>k</sub> = X &minus; I<sub>k</sub></span>
+<span class="comment">还款额中扣除利息后剩下的部分，用于减少贷款本金。</span>
+<span class="step">第 3 步 —— 第 k 年年末的未偿还贷款 = 第 k 年年初的未偿还贷款 &minus; C<sub>k</sub></span>
+<span class="comment">这个年末余额就是下一年的年初余额。</span>
+</div>
+
+<h2>3. 前瞻法和回顾法 / Prospective and Retrospective Methods</h2>
+
+<p>
+当你付了 <b>k</b> 期之后，你可能需要知道<span class="en-term">未偿还贷款余额（loan outstanding）</span>，
+而不想从头到尾构建整张表。有两种方法：
+</p>
+
+<h3>前瞻法（Prospective Method）—— 向前看</h3>
+<p>
+付了 <b>k</b> 期之后，还剩 <b>n &minus; k</b> 期待还。未偿还贷款就是这些未来还款的现值：
+</p>
+
+<div class="key-formula">
+第 k 期后的未偿还贷款 = X &middot; a<sub>n&minus;k&#172;|</sub>
+</div>
+
+<h3>回顾法（Retrospective Method）—— 向后看</h3>
+<p>
+未偿还贷款 = 原始贷款的累积值 − 已付还款的累积值：
+</p>
+
+<div class="key-formula">
+第 k 期后的未偿还贷款 = L(1 + i)<sup>k</sup> &minus; X &middot; s<sub>k&#172;|</sub>
+</div>
+
+<div class="concept-box">
+<h4>用哪种方法？</h4>
+<p>当你已知 <b>X</b> 和剩余期限时，<b>前瞻法</b>通常更快。
+当你还不知道 <b>X</b> 或者想验证计算结果时，用<b>回顾法</b>（两种方法算出来的结果必须一致）。
+</p>
+</div>
+
+<h2>4. 利率变化 / Interest Rate Changes</h2>
+
+<p>
+现实生活（以及考试）中，利率可能在贷款期间发生变化。处理步骤如下：
+</p>
+
+<ol>
+<li><strong>用旧利率，前瞻法求出利率变化前的未偿还贷款余额。</strong></li>
+<li><strong>用新利率和剩余期限重新计算 X：</strong> X<sub>新</sub> = 未偿还余额 / a<sub>剩余年数&#172;|</sub>（用新利率 i&prime; 计算）。</li>
+<li>用新的 X 和新利率构建后续的摊销表。</li>
+</ol>
+
+<div class="formula-block">
+<h4>例题：利率变化</h4>
+<p><b>已知：</b>L = &pound;16,000，n = 10 年，初始利率 i = 8% p.a.。第 4 次还款后，利率变为 i&prime; = 10% p.a.。</p>
+<span class="step">第 1 步 —— 求初始年还款额 X。</span>
+<span class="comment">利率 8% 下，a<sub>10&#172;|</sub> = [1 &minus; 1.08<sup>&minus;10</sup>] / 0.08 = [1 &minus; 0.4632] / 0.08 = 6.7101</span>
+<span class="step">X = 16,000 / 6.7101 = &pound;2,384.47（保留两位小数）</span>
+<span class="comment">也就是说，前 4 次每次还款 &pound;2,384.47。</span>
+
+<span class="step">第 2 步 —— 求第 4 次还款后的未偿还贷款（前瞻法，用旧利率 8%）。</span>
+<span class="comment">第 4 次还款后，还剩 6 期。利率 8% 下 a<sub>6&#172;|</sub> = [1 &minus; 1.08<sup>&minus;6</sup>] / 0.08 = [1 &minus; 0.6302] / 0.08 = 4.6229</span>
+<span class="step">第 4 期后的未偿还余额 = 2,384.47 &times; 4.6229 = &pound;11,022.35</span>
+
+<span class="step">第 3 步 —— 求新利率 10%、剩余 6 年下的新年还款额。</span>
+<span class="comment">利率 10% 下 a<sub>6&#172;|</sub> = [1 &minus; 1.10<sup>&minus;6</sup>] / 0.10 = [1 &minus; 0.5645] / 0.10 = 4.3553</span>
+<span class="step">X<sub>新</sub> = 11,022.35 / 4.3553 = &pound;2,530.78</span>
+<span class="result">结果：利率上升后，新的年还款额变为 &pound;2,530.78 —— 比之前更高，因为利率提高意味着更多利息，需要用更大的还款来清偿同样的未偿还余额。</span>
+</div>
+
+<h2>5. 反向推算：确定还款年份 / Working Backwards: Identifying the Payment Year</h2>
+
+<p>考试有时会给你表中的某一行数据（利息 = &pound;X，本金 = &pound;Y），然后问你：
+<em>"这一行属于第几年？"</em></p>
+
+<div class="concept-box">
+<h4>如何找到年份</h4>
+<p>
+因为 I<sub>k</sub> + C<sub>k</sub> = X，且 I<sub>k</sub> = i &times; 第 k&minus;1 期后的未偿还余额，
+你可以利用以下两个关系：
+</p>
+<ol>
+<li>本金 / 利息 = C<sub>k</sub> / I<sub>k</sub>。这个比值每年都在增大。</li>
+<li>最后一期还款后，未偿还贷款 = 0。反向推算：最后一期的本金偿还额等于最后一期期初的未偿还余额。</li>
+</ol>
+<p>另一种方法：用公式——第 k 期后的未偿还余额 = X &middot; a<sub>n&minus;k&#172;|</sub>，解出 k。</p>
+</div>
+
+<div class="quiz-block">
+<h4>小测验：贷款摊销表</h4>
+
+<div class="question">Q1. 一笔 &pound;20,000 的贷款，分 8 年等额年末偿还，年利率 6%。求年还款额（取整到最接近的英镑）。</div>
+<div class="option" data-correct="true">A. &pound;3,220</div>
+<div class="option" data-correct="false">B. &pound;2,500</div>
+<div class="option" data-correct="false">C. &pound;3,896</div>
+<div class="option" data-correct="false">D. &pound;2,884</div>
+
+<div class="question">Q2. 同一笔贷款，第 5 次还款中的本金部分是多少？</div>
+<div class="option" data-correct="false">A. &pound;1,200</div>
+<div class="option" data-correct="false">B. &pound;1,000</div>
+<div class="option" data-correct="true">C. 本金部分 = 年还款额 − 第 4 次还款后未偿还余额产生的利息。</div>
+<div class="option" data-correct="false">D. &pound;2,500</div>
+
+<div class="question">Q3. 上面例题中，第 4 次还款后利率从 8% 涨到 10%。新的年还款额发生了什么变化？</div>
+<div class="option" data-correct="false">A. 减少了，因为剩余期限变短了。</div>
+<div class="option" data-correct="false">B. 完全没变。</div>
+<div class="option" data-correct="true">C. 增加了，因为利率更高意味着利息更多，要用更大的还款额来清偿同样的未偿还余额。</div>
+<div class="option" data-correct="false">D. 减半了，因为贷款已经还了一半。</div>
+
+<button onclick="toggleAnswers(this)" style="margin-top:1rem;padding:0.5rem 1.2rem;background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;">显示答案</button>
+<div class="explanation" style="display:none;">
+<strong>答案：</strong><br>
+<strong>Q1: A（&pound;3,220）。</strong>利率 6% 下 a<sub>8&#172;|</sub> = (1 &minus; 1.06<sup>&minus;8</sup>)/0.06 = 6.2098。X = 20,000/6.2098 = &pound;3,220.80。B（&pound;2,500）完全忽略了利息。C（&pound;3,896）错误地用了 a<sub>5&#172;|</sub>。D（&pound;2,884）用了 10 年年金因子。<br><br>
+<strong>Q2: C。</strong>不先计算未偿还余额，是无法得出一个具体数字的。A、B、D 都是无法验证的猜测。正确的做法是：先求第 4 次还款后的未偿还余额 = X &middot; a<sub>4&#172;|</sub>（利率 6%），然后 I<sub>5</sub> = 6% &times; 该余额，最后 C<sub>5</sub> = X &minus; I<sub>5</sub>。<br><br>
+<strong>Q3: C。</strong>更高的利率意味着每次还款需要支付更多利息，要在同样的剩余时间里清偿同样的未偿还余额，还款额必须增加。A 不对：虽然剩余期限变短会减少还款额，但利率上升的影响更大。B 显然错误。D 没有道理。
+</div>
+</div>
+
+<script>
+function toggleAnswers(btn) {
+  var expl = btn.nextElementSibling;
+  if (expl.style.display === 'none' || expl.style.display === '') {
+    expl.style.display = 'block';
+    btn.textContent = '隐藏答案';
+  } else {
+    expl.style.display = 'none';
+    btn.textContent = '显示答案';
+  }
+}
+</script>
+
+<div class="summary">
+<h4>关键公式</h4>
+<ul>
+<li><b>年还款额：</b> X = L / a<sub>n&#172;|</sub></li>
+<li><b>第 k 年利息：</b> I<sub>k</sub> = i &times; 第 k 年年初未偿还余额</li>
+<li><b>第 k 年本金：</b> C<sub>k</sub> = X &minus; I<sub>k</sub></li>
+<li><b>未偿还余额（前瞻法）：</b> 第 k 期后余额 = X &middot; a<sub>n&minus;k&#172;|</sub></li>
+<li><b>未偿还余额（回顾法）：</b> 第 k 期后余额 = L(1+i)<sup>k</sup> &minus; X &middot; s<sub>k&#172;|</sub></li>
+<li><b>利率变化：</b> X<sub>新</sub> = 利率变化前余额 / a<sub>剩余期数&#172;|</sub>（用新利率）</li>
+</ul>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="/lessons/0003-annuities.html">第 3 课：年金 / Annuities</a>
+  <a class="toc" href="/">&#8962; 主页</a>
+  <a class="next" href="/lessons/0005-bond-pricing.html">第 5 课：债券定价 / Bond Pricing</a>
+</nav>
+
+<div class="ask-agent">
+<strong>需要帮助？</strong>问我：<em>"能帮我为 &pound;X 的贷款、n 年、利率 i% 构建完整的摊销表吗？"</em>
+或者 <em>"演示一下贷款中途利率变化后如何重新计算年还款额。"</em>
+</div>
+
+</body>
+</html>

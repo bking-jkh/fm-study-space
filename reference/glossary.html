@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Mathematics — 中英术语对照表</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .glossary-group { margin: 2rem 0; }
+  .glossary-group h2 { border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+  .glossary-table { width: 100%; }
+  .glossary-table td:first-child { font-weight: 600; color: var(--accent); width: 35%; white-space: nowrap; }
+  .glossary-table td:nth-child(2) { width: 25%; color: var(--muted); font-style: italic; }
+  .back-link { display: block; margin: 2rem 0; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>Financial Mathematics 中英术语对照表</h1>
+<p><em>按主题分组，方便考试时快速查阅英文术语</em></p>
+
+<div class="glossary-group">
+<h2>1. 利率基础 (Interest Rates)</h2>
+<table class="glossary-table">
+<tr><td>Simple Interest</td><td>单利</td><td>利息不产生利息，只对本金计息</td></tr>
+<tr><td>Compound Interest</td><td>复利</td><td>利息加入本金再产生利息</td></tr>
+<tr><td>Effective Rate of Interest</td><td>实际利率</td><td>一年实际获得的利率，记作 i</td></tr>
+<tr><td>Nominal Rate of Interest</td><td>名义利率</td><td>年化但非实际年利率，记作 i<sup>(p)</sup></td></tr>
+<tr><td>Rate of Discount</td><td>贴现率</td><td>以终值为基准的"折价率"，记作 d</td></tr>
+<tr><td>Nominal Rate of Discount</td><td>名义贴现率</td><td>记作 d<sup>(p)</sup></td></tr>
+<tr><td>Force of Interest</td><td>利息力</td><td>连续复利下的瞬时利率，记作 δ</td></tr>
+<tr><td>Present Value (PV)</td><td>现值</td><td>未来现金流折现到现在的价值</td></tr>
+<tr><td>Accumulated Value (AV)</td><td>终值 / 累积值</td><td>现在现金流在未来某时刻的价值</td></tr>
+<tr><td>Discount Factor</td><td>贴现因子</td><td>v = 1/(1+i)，将未来1元折现到现在的系数</td></tr>
+<tr><td>Accumulation Factor</td><td>累积因子</td><td>(1+i)，将现在1元累积到未来的系数</td></tr>
+<tr><td>Convertible</td><td>可转换的</td><td>每年计息/贴现的次数（月/季/半年）</td></tr>
+</table>
+</div>
+
+<div class="glossary-group">
+<h2>2. 年金 (Annuities)</h2>
+<table class="glossary-table">
+<tr><td>Annuity</td><td>年金</td><td>一系列等额定期支付</td></tr>
+<tr><td>Annuity-certain</td><td>确定年金</td><td>支付次数和金额固定的年金</td></tr>
+<tr><td>Annuity in Arrears</td><td>期末年金</td><td>每期期末支付</td></tr>
+<tr><td>Annuity in Advance / Annuity-due</td><td>期初年金</td><td>每期期初支付</td></tr>
+<tr><td>Perpetuity</td><td>永续年金</td><td>永远支付下去的年金</td></tr>
+<tr><td>Continuous Annuity</td><td>连续年金</td><td>连续不断支付的年金</td></tr>
+<tr><td>Deferred Annuity</td><td>递延年金</td><td>经过一定时期后才开始支付的年金</td></tr>
+<tr><td>Payment Stream</td><td>支付流</td><td>随时间连续支付的一系列现金流</td></tr>
+<tr><td>Level Instalment</td><td>等额分期付款</td><td>每期支付相同金额</td></tr>
+</table>
+</div>
+
+<div class="glossary-group">
+<h2>3. 贷款 (Loans)</h2>
+<table class="glossary-table">
+<tr><td>Loan Schedule</td><td>贷款摊销表</td><td>展示每期利息和本金偿还明细</td></tr>
+<tr><td>Loan Outstanding</td><td>未偿还贷款余额</td><td>某时刻尚欠的本金</td></tr>
+<tr><td>Interest Component</td><td>利息部分</td><td>每期还款中用于支付利息的部分</td></tr>
+<tr><td>Capital Component</td><td>本金部分</td><td>每期还款中用于偿还本金的部分</td></tr>
+<tr><td>Flat Rate</td><td>平息</td><td>按原始本金计算的固定利率</td></tr>
+<tr><td>Annual Percentage Rate (APR)</td><td>年百分率</td><td>标准化后的实际年利率</td></tr>
+</table>
+</div>
+
+<div class="glossary-group">
+<h2>4. 债券 (Bonds)</h2>
+<table class="glossary-table">
+<tr><td>Bond</td><td>债券</td><td>发行人承诺定期付息+到期还本的证券</td></tr>
+<tr><td>Coupon</td><td>息票</td><td>债券定期支付的利息</td></tr>
+<tr><td>Redemption Value</td><td>赎回价值</td><td>债券到期时偿还的面值（可含溢价）</td></tr>
+<tr><td>Nominal Value / Face Value</td><td>面值</td><td>债券的票面金额</td></tr>
+<tr><td>Zero-Coupon Bond</td><td>零息债券</td><td>不付息，到期一次性还本的债券</td></tr>
+<tr><td>Treasury Bill</td><td>国库券</td><td>政府发行的短期零息债券（<1年）</td></tr>
+<tr><td>Spot Rate</td><td>即期利率</td><td>从现在开始到未来某时刻的利率</td></tr>
+<tr><td>Forward Rate</td><td>远期利率</td><td>从未来某时刻开始的未来利率</td></tr>
+<tr><td>Yield to Maturity (YTM)</td><td>到期收益率</td><td>持有债券至到期的内部回报率</td></tr>
+<tr><td>Yield Curve</td><td>收益率曲线</td><td>不同期限的即期利率的图形</td></tr>
+</table>
+</div>
+
+<div class="glossary-group">
+<h2>5. 免疫理论 (Immunisation)</h2>
+<table class="glossary-table">
+<tr><td>Immunisation</td><td>免疫</td><td>使资产组合对利率小幅变动不敏感</td></tr>
+<tr><td>Redington's Conditions</td><td>雷丁顿条件</td><td>免疫的三条件：PV相等、Duration相等、Convexity资产>负债</td></tr>
+<tr><td>Duration / Mean Term</td><td>久期 / 平均期限</td><td>现金流时间的加权平均值（权重为PV）</td></tr>
+<tr><td>Convexity</td><td>凸性</td><td>PV对利率的二阶敏感度</td></tr>
+<tr><td>Volatility</td><td>波动率</td><td>PV对利率的相对变化率 = −Duration/(1+i)</td></tr>
+</table>
+</div>
+
+<div class="glossary-group">
+<h2>6. 随机利率 & 投资组合 (Stochastic Interest & Portfolio)</h2>
+<table class="glossary-table">
+<tr><td>Random Interest Rate</td><td>随机利率</td><td>未来的利率不确定，是随机变量</td></tr>
+<tr><td>Expected Value</td><td>期望值 / 均值</td><td>E[X]，随机变量的加权平均</td></tr>
+<tr><td>Variance</td><td>方差</td><td>Var[X]，衡量随机变量的离散程度</td></tr>
+<tr><td>Standard Deviation</td><td>标准差</td><td>SD[X] = √Var[X]</td></tr>
+<tr><td>Lognormal Distribution</td><td>对数正态分布</td><td>ln(X) ~ N(μ, σ²)，常用于建模 (1+i)</td></tr>
+<tr><td>Independently and Identically Distributed (i.i.d.)</td><td>独立同分布</td><td>各随机变量相互独立且有相同的分布</td></tr>
+<tr><td>Portfolio</td><td>投资组合</td><td>多种资产的组合</td></tr>
+<tr><td>Covariance</td><td>协方差</td><td>衡量两种资产收益率的联动程度</td></tr>
+<tr><td>Minimum Variance Portfolio</td><td>最小方差组合</td><td>给定资产下风险最小的组合权重</td></tr>
+</table>
+</div>
+
+<div class="glossary-group">
+<h2>7. 效用函数 & CAPM</h2>
+<table class="glossary-table">
+<tr><td>Utility Function</td><td>效用函数</td><td>衡量财富带来的满足程度 U(w)</td></tr>
+<tr><td>Risk Averse</td><td>风险厌恶</td><td>U''(w) < 0，偏好确定收益而非赌博</td></tr>
+<tr><td>Risk Neutral</td><td>风险中性</td><td>U''(w) = 0，只关心期望收益</td></tr>
+<tr><td>Risk Seeking</td><td>风险寻求</td><td>U''(w) > 0，偏好赌博</td></tr>
+<tr><td>Absolute Risk Aversion (ARA)</td><td>绝对风险厌恶</td><td>A(w) = −U''(w)/U'(w)</td></tr>
+<tr><td>Relative Risk Aversion (RRA)</td><td>相对风险厌恶</td><td>R(w) = −w·U''(w)/U'(w)</td></tr>
+<tr><td>CRRA</td><td>恒定相对风险厌恶</td><td>R(w) 为常数</td></tr>
+<tr><td>CARA</td><td>恒定绝对风险厌恶</td><td>A(w) 为常数</td></tr>
+<tr><td>CAPM</td><td>资本资产定价模型</td><td>Capital Asset Pricing Model</td></tr>
+<tr><td>Security Market Line (SML)</td><td>证券市场线</td><td>E[R_i] = r + β_i(E[R_M] − r)</td></tr>
+<tr><td>Beta (β)</td><td>贝塔系数</td><td>衡量资产对市场组合的风险贡献，β_i = Cov(R_i, R_M)/Var(R_M)</td></tr>
+<tr><td>Market Portfolio</td><td>市场组合</td><td>包含所有风险资产的最优组合</td></tr>
+<tr><td>Market Price of Risk</td><td>风险市场价格</td><td>(E[R_M] − r)/σ_M，每单位风险的超额回报</td></tr>
+<tr><td>Risk-Free Rate</td><td>无风险利率</td><td>记作 r（或 r_f）</td></tr>
+<tr><td>Efficient Markets Hypothesis (EMH)</td><td>有效市场假说</td><td>价格反映所有信息</td></tr>
+<tr><td>Weak Form EMH</td><td>弱式有效</td><td>价格反映所有历史价格信息</td></tr>
+<tr><td>Semi-Strong Form EMH</td><td>半强式有效</td><td>价格反映所有公开信息</td></tr>
+<tr><td>Strong Form EMH</td><td>强式有效</td><td>价格反映所有信息（含内幕信息）</td></tr>
+</table>
+</div>
+
+<a href="../lessons/0001-interest-basics.html" class="back-link">→ 开始学习第一课：利率基础</a>
+
+</body>
+</html>

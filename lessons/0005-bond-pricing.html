@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 5 课：债券定价 / Bond Pricing</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>第 5 课：债券定价<br>&#8203;<small style="font-size:1.1rem;">Bond Pricing / 债券定价</small></h1>
+
+<p>
+<span class="en-term">债券（bond）</span>是一种可以交易的贷款。发行方（借款人）定期向持有人支付
+<span class="en-term">息票（coupons）</span>，然后在<span class="en-term">到期日（maturity）</span>偿还
+<span class="en-term">赎回金额（redemption amount）</span>。
+由于债券可以买卖，其<span class="en-term">市场价格（market price）</span>会随利率波动。
+本课教你如何根据债券的现金流定价、如何计算
+<span class="en-term">到期收益率（yield to maturity）</span>，以及如何判断债券是溢价还是折价交易。
+</p>
+
+<h2>1. 债券定价公式 / The Bond Pricing Formula</h2>
+
+<p>
+一只债券每年末支付息票 <b>C</b>，共 <b>n</b> 年，到期时赎回 <b>R</b>。其价格等于所有未来现金流的现值之和：
+</p>
+
+<div class="key-formula">
+P = C &middot; a<sub>n&#172;|</sub> + R &middot; v<sup>n</sup>
+</div>
+
+<p>其中 <b>v = 1/(1 + i)</b> 是<span class="en-term">贴现因子（discount factor）</span>，
+<b>i</b> 是<span class="en-term">到期收益率（YTM / yield to maturity）</span>或
+<span class="en-term">要求回报率（required rate of return）</span>。</p>
+
+<div class="formula-block">
+<h4>逐步构建定价公式</h4>
+<span class="step">第 1 步 —— 确定息票现金流。</span>
+<span class="comment">如果<span class="en-term">面值（face value）</span>为 F，<span class="en-term">息票率（coupon rate）</span>为 c，则每次息票 C = cF。</span>
+<span class="step">第 2 步 —— 求息票的现值。</span>
+<span class="comment">C 发生在时刻 1, 2, ..., n → PV = C/(1+i) + C/(1+i)<sup>2</sup> + ... + C/(1+i)<sup>n</sup> = C &middot; a<sub>n&#172;|</sub></span>
+<span class="step">第 3 步 —— 求赎回金额的现值。</span>
+<span class="comment">R 发生在时刻 n → PV = R/(1+i)<sup>n</sup> = R &middot; v<sup>n</sup></span>
+<span class="step">第 4 步 —— 两者相加。</span>
+<span class="result">P = C &middot; a<sub>n&#172;|</sub> + R &middot; v<sup>n</sup></span>
+</div>
+
+<div class="concept-box">
+<h4>面值 vs 赎回金额</h4>
+<p>
+<span class="en-term">面值（face value）</span>F 决定息票金额：C = cF。
+<span class="en-term">赎回金额（redemption amount）</span>R 是到期时你实际能拿到的钱。
+注意：两者可能不一样！债券可以<em>平价赎回</em>（R = F）、<em>溢价赎回</em>（R &gt; F，例如 F 的 103%），
+或<em>折价赎回</em>（R &lt; F）。考试时一定要看清赎回是按 100% 还是 103% 等。
+</p>
+</div>
+
+<h2>2. 债券定价例题 / Worked Bond Pricing Example</h2>
+
+<div class="formula-block">
+<h4>例题：年付息债券，溢价赎回</h4>
+<p><b>已知：</b>面值 F = &pound;100，息票率 c = 6% p.a.（每年末付息），期限 n = 5 年，
+赎回金额 R = 面值的 103%（&pound;103），要求收益率 i = 8% p.a.。求债券价格。</p>
+
+<span class="step">第 1 步 —— 确定现金流。</span>
+<span class="comment">C = cF = 0.06 &times; 100 = &pound;6，每年一次，共 5 年。R = 1.03 &times; 100 = &pound;103，在第 5 年末收到。</span>
+
+<span class="step">第 2 步 —— 计算年金因子和贴现因子（i = 8%）。</span>
+<span class="comment">v = 1 / 1.08 = 0.925926。v<sup>5</sup> = 0.925926<sup>5</sup> = 0.680583。</span>
+<span class="comment">a<sub>5&#172;|</sub> = (1 &minus; v<sup>5</sup>) / i = (1 &minus; 0.680583) / 0.08 = 0.319417 / 0.08 = 3.9927</span>
+
+<span class="step">第 3 步 —— 息票现值 = 6 &times; 3.9927 = &pound;23.9562。</span>
+<span class="step">第 4 步 —— 赎回金额现值 = 103 &times; 0.680583 = &pound;70.1000。</span>
+
+<span class="result">P = 23.9562 + 70.1000 = &pound;94.06。债券价格低于面值，因为收益率（8%）超过了息票率（6%）。</span>
+</div>
+
+<h2>3. 零息债券和国库券 / Zero-Coupon Bonds and Treasury Bills</h2>
+
+<p>
+<span class="en-term">零息债券（zero-coupon bond）</span>完全不支付息票。
+其价格就是：
+</p>
+
+<div class="key-formula">
+P = R &middot; v<sup>n</sup>
+</div>
+
+<p>
+<span class="en-term">国库券（Treasury bill / T-bill）</span>是政府发行的短期零息债券，
+期限通常为 91 天、182 天或 364 天。价格按 &pound;100 赎回金额折价报价。
+</p>
+
+<div class="formula-block">
+<h4>国库券的实际年利率</h4>
+<p><b>已知：</b>一只 91 天国券定价为 &pound;98.91。赎回金额 &pound;100。求实际年利率 i。</p>
+
+<span class="step">第 1 步 —— 将期限转换为年：t = 91 / 365。</span>
+<span class="step">第 2 步 —— 持有期回报率：(100 / 98.91) &minus; 1 = 1.0110187 &minus; 1 = 0.0110187 = 1.10187%（91 天期间）。</span>
+<span class="comment">这是 91 天期间内的简单回报率。</span>
+<span class="step">第 3 步 —— 年化，转为实际年利率。</span>
+<span class="comment">实际年利率 i 满足 (1 + i)<sup>t</sup> = 100/98.91。</span>
+<span class="step">(1 + i) = (100 / 98.91)<sup>365/91</sup> = (1.0110187)<sup>4.01099</sup> = 1.04489</span>
+<span class="result">i = 0.04489 = 4.489% p.a.（实际利率）。</span>
+</div>
+
+<h2>4. 溢价债券 vs 折价债券 / Premium vs Discount Bonds</h2>
+
+<p>
+息票率、到期收益率和价格之间的关系是债券定价的核心：
+</p>
+
+<table>
+<thead>
+<tr><th>条件</th><th>价格</th><th>名称</th></tr>
+</thead>
+<tbody>
+<tr><td>息票率 = YTM（c = i）</td><td>P = 面值（当 R = F 时）</td><td><span class="en-term">平价债券（Par bond）</span></td></tr>
+<tr><td>息票率 &gt; YTM（c &gt; i）</td><td>P &gt; 面值</td><td><span class="en-term">溢价债券（Premium bond）</span></td></tr>
+<tr><td>息票率 &lt; YTM（c &lt; i）</td><td>P &lt; 面值</td><td><span class="en-term">折价债券（Discount bond）</span></td></tr>
+</tbody>
+</table>
+
+<div class="concept-box">
+<h4>为什么会这样？</h4>
+<p>
+如果一只债券只付 6% 的息票，但市场要求 8% 的回报，那么这只债券固定不变的息票就不够吸引人了。
+投资者只愿意以折扣价买入，这样总回报（息票<em>加上</em>低价买入、到期按面值赎回带来的资本利得）才能达到 8%。
+反过来，如果债券付 8% 息票而市场只要求 6%，投资者会争相买入，把价格推<em>高</em>至面值以上，从而使实际收益率降下来。
+</p>
+</div>
+
+<h2>5. 到期收益率 / Yield to Maturity</h2>
+
+<p>
+<span class="en-term">到期收益率（YTM / yield to maturity）</span>是使所有未来现金流的现值恰好等于当前市场价格的利率 <b>i</b>。
+换句话说，如果你持有债券至到期，它的内部回报率就是 YTM。
+</p>
+
+<p>已知 P、C、R、n，求解 i 使得：</p>
+
+<div class="key-formula">
+P = C &middot; a<sub>n&#172;|</sub> + R &middot; v<sup>n</sup> &#8196;&#8196;（解出 i）
+</div>
+
+<p>
+这个方程没有解析解；你需要通过<span class="en-term">试探法（trial and error）</span>或用近似公式来解。
+考试中，通常会<em>直接给你</em> i，让你验证价格，或者给你价格数据让你求即期利率（见第 6 课）。
+</p>
+
+<div class="quiz-block">
+<h4>小测验：债券定价</h4>
+
+<div class="question">Q1. 一只债券面值 &pound;100，息票率 5% p.a.（每年末付息），4 年后到期，平价赎回。到期收益率为 7%。求价格（保留两位小数）。</div>
+<div class="option" data-correct="false">A. &pound;100.00</div>
+<div class="option" data-correct="true">B. &pound;93.23</div>
+<div class="option" data-correct="false">C. &pound;107.00</div>
+<div class="option" data-correct="false">D. &pound;95.80</div>
+
+<div class="question">Q2. 一只 91 天国券定价为 &pound;98.50，赎回 &pound;100。以下哪个最接近实际年利率？</div>
+<div class="option" data-correct="false">A. 1.52%</div>
+<div class="option" data-correct="true">B. 6.19%</div>
+<div class="option" data-correct="false">C. 3.05%</div>
+<div class="option" data-correct="false">D. 0.04%</div>
+
+<div class="question">Q3. 一只债券的息票率为 8%，YTM 为 6%。以下哪项正确？</div>
+<div class="option" data-correct="false">A. 该债券折价交易。</div>
+<div class="option" data-correct="true">B. 该债券溢价交易，因为它的息票比市场利率更有吸引力。</div>
+<div class="option" data-correct="false">C. 债券价格等于面值。</div>
+<div class="option" data-correct="false">D. 该债券一定是零息债券。</div>
+
+<button onclick="toggleAnswers(this)" style="margin-top:1rem;padding:0.5rem 1.2rem;background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;">显示答案</button>
+<div class="explanation" style="display:none;">
+<strong>答案：</strong><br>
+<strong>Q1: B（&pound;93.23）。</strong>v = 1/1.07 = 0.934579，v<sup>4</sup> = 0.762895。a<sub>4&#172;|</sub> = (1 &minus; 0.762895)/0.07 = 3.3872。P = 5 &times; 3.3872 + 100 &times; 0.762895 = 16.936 + 76.290 = 93.226 &asymp; &pound;93.23。A 假设价格 = 面值（只有当 c = i 时才成立）。C 把息票直接相加没有贴现。D 用了不同的收益率或取整错误。<br><br>
+<strong>Q2: B（6.19%）。</strong>t = 91/365 = 0.2493。(1 + i) = (100/98.50)<sup>365/91</sup> = (1.015228)<sup>4.01099</sup> = 1.06191 → i = 6.19%。A 是简单的 91 天回报率（1.52%），没有年化。C 重复计算了复利。D 微乎其微，显然不对。<br><br>
+<strong>Q3: B。</strong>当 c &gt; i（8% &gt; 6%），债券的息票超过市场要求，投资者会把价格抬高到面值以上——这就是溢价债券。A 对应相反的情况（c &lt; i）。C 只有在 c = i 时才成立。D 无关：零息债券根本没有息票率。
+</div>
+</div>
+
+<script>
+function toggleAnswers(btn) {
+  var expl = btn.nextElementSibling;
+  if (expl.style.display === 'none' || expl.style.display === '') {
+    expl.style.display = 'block';
+    btn.textContent = '隐藏答案';
+  } else {
+    expl.style.display = 'none';
+    btn.textContent = '显示答案';
+  }
+}
+</script>
+
+<div class="summary">
+<h4>关键公式</h4>
+<ul>
+<li><b>债券价格（年付息）：</b> P = C &middot; a<sub>n&#172;|</sub> + R &middot; v<sup>n</sup></li>
+<li><b>息票金额：</b> C = cF（息票率 &times; 面值）</li>
+<li><b>零息债券：</b> P = R &middot; v<sup>n</sup></li>
+<li><b>国券实际年利率：</b> i = (R / P)<sup>365/天数</sup> &minus; 1</li>
+<li><b>溢价债券：</b> 息票率 &gt; YTM</li>
+<li><b>折价债券：</b> 息票率 &lt; YTM</li>
+<li><b>平价债券：</b> 息票率 = YTM（且平价赎回）</li>
+</ul>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="/lessons/0004-loan-schedules.html">第 4 课：贷款摊销表 / Loan Schedules</a>
+  <a class="toc" href="/">&#8962; 主页</a>
+  <a class="next" href="/lessons/0006-spot-forward-rates.html">第 6 课：即期与远期利率 / Spot &amp; Forward Rates</a>
+</nav>
+
+<div class="ask-agent">
+<strong>需要帮助？</strong>问我：<em>"给这只债券定价：F = &pound;100，c = 5%，n = 10，按 102% 赎回，i = 7%。"</em>
+或者 <em>"为什么债券会折价交易？"</em>
+</div>
+
+</body>
+</html>

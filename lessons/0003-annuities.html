@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 0003 课 — 年金现值与终值 / Annuities: Present &amp; Accumulated Values</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>第 0003 课：年金 — 现值与终值<br><small>Annuities — Present &amp; Accumulated Values (Niánjīn Xiànzhí yǔ Zhōngzhí)</small></h1>
+
+<p>
+<span class="en-term">年金（annuity）</span> 是一系列定期支付的款项。它是金融数学中最实用的工具——房贷、养老金、债券票息、租赁付款都属于年金。本课将推导不同支付时间下年金的 <span class="en-term">现值（present value）</span> 和 <span class="en-term">终值/累积值（accumulated value）</span> 公式，涵盖：<span class="en-term">期末支付（arrears）</span>、<span class="en-term">期初支付（advance）</span>、<span class="en-term">连续支付（continuous）</span>，以及特殊情况 <span class="en-term">永续年金（perpetuity）</span>。
+</p>
+
+<!-- ==================== SECTION 1 ==================== -->
+<h2>1. 期末年金 / Annuity in Arrears (Annuity-Immediate)</h2>
+
+<p>
+<span class="en-term">期末年金（annuity in arrears）</span>，也叫普通年金（annuity-immediate），在每年<strong>年末</strong>支付 1 单位，持续 n 年。其现值记作 a<sub>n¬|</sub>，终值记作 s<sub>n¬|</sub>。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — 现值 a<sub>n¬|</sub></h4>
+  <span class="step">第 1 笔付款（第 1 年末）：贴现 1 年 → 价值 = v</span>
+  <span class="step">第 2 笔付款（第 2 年末）：贴现 2 年 → 价值 = v<sup>2</sup></span>
+  <span class="step">第 3 笔付款（第 3 年末）：贴现 3 年 → 价值 = v<sup>3</sup></span>
+  <span class="step">... 直到第 n 笔付款（第 n 年末）：价值 = v<sup>n</sup></span>
+  <span class="step">现值 = v + v<sup>2</sup> + v<sup>3</sup> + ... + v<sup>n</sup></span>
+  <span class="step">这是一个等比数列（GP），首项 a = v，公比 r = v，共 n 项。</span>
+  <span class="step">等比数列求和 = a(1 − r<sup>n</sup>) / (1 − r) = v(1 − v<sup>n</sup>) / (1 − v)</span>
+  <span class="step">回顾：1 − v = d = i/(1+i) = i·v，所以 v/(1−v) = v/(i·v) = 1/i。</span>
+  <span class="step">因此：a<sub>n¬|</sub> = [v(1 − v<sup>n</sup>)] / (1 − v) = (1 − v<sup>n</sup>) / i</span>
+  <span class="result">a<sub>n¬|</sub> = (1 − v<sup>n</sup>) / i &emsp; (期末年金现值 / Present Value, Arrears)</span>
+</div>
+
+<div class="formula-block">
+  <h4>推导 — 终值 s<sub>n¬|</sub></h4>
+  <span class="step">第 1 笔付款（第 1 年末）：向前累积 (n−1) 年 → 价值 = (1+i)<sup>n−1</sup></span>
+  <span class="step">第 2 笔付款（第 2 年末）：向前累积 (n−2) 年 → 价值 = (1+i)<sup>n−2</sup></span>
+  <span class="step">... 直到最后一笔付款（第 n 年末）：价值 = (1+i)<sup>0</sup> = 1</span>
+  <span class="step">终值 = 1 + (1+i) + (1+i)<sup>2</sup> + ... + (1+i)<sup>n−1</sup></span>
+  <span class="step">GP：首项 a = 1，公比 r = (1+i)，共 n 项。</span>
+  <span class="step">求和 = 1 · [(1+i)<sup>n</sup> − 1] / [(1+i) − 1] = [(1+i)<sup>n</sup> − 1] / i</span>
+  <span class="result">s<sub>n¬|</sub> = [(1 + i)<sup>n</sup> − 1] / i &emsp; (期末年金终值 / Accumulated Value, Arrears)</span>
+</div>
+
+<div class="concept-box">
+  <h4>关键关系 — 现值与终值的联系</h4>
+  <p>终值就是把现值向前累积 n 年：</p>
+  <p style="text-align:center;"><strong>s<sub>n¬|</sub> = (1 + i)<sup>n</sup> · a<sub>n¬|</sub></strong></p>
+  <p>验证：(1+i)<sup>n</sup> · (1 − v<sup>n</sup>)/i = [(1+i)<sup>n</sup> − (1+i)<sup>n</sup>v<sup>n</sup>]/i = [(1+i)<sup>n</sup> − 1]/i = s<sub>n¬|</sub> ✓</p>
+</div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<h2>2. 期初年金 / Annuity-Due (Annuity in Advance)</h2>
+
+<p>
+<span class="en-term">期初年金（annuity-due）</span>在每年<strong>年初</strong>支付 1 单位，持续 n 年。其现值记作 &auml;<sub>n¬|</sub>（a 上面有两个点，读作"a-double-dot"），终值记作 s̈<sub>n¬|</sub>。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — 现值 &auml;<sub>n¬|</sub></h4>
+  <span class="step">第 1 笔付款（第 1 年初，即时刻 0）：无需贴现 → 价值 = 1</span>
+  <span class="step">第 2 笔付款（第 2 年初，即时刻 1）：贴现 1 年 → 价值 = v</span>
+  <span class="step">第 3 笔付款（第 3 年初，即时刻 2）：贴现 2 年 → 价值 = v<sup>2</sup></span>
+  <span class="step">... 直到第 n 笔付款（第 n 年初，即时刻 n−1）：价值 = v<sup>n−1</sup></span>
+  <span class="step">现值 = 1 + v + v<sup>2</sup> + ... + v<sup>n−1</sup></span>
+  <span class="step">GP：首项 a = 1，公比 r = v，共 n 项。求和 = (1 − v<sup>n</sup>) / (1 − v)</span>
+  <span class="step">因为 1 − v = d，所以：</span>
+  <span class="result">&auml;<sub>n¬|</sub> = (1 − v<sup>n</sup>) / d &emsp; (期初年金现值 / Present Value, Advance)</span>
+</div>
+
+<div class="formula-block">
+  <h4>推导 — 终值 s̈<sub>n¬|</sub></h4>
+  <span class="step">第 1 笔付款（时刻 0）：累积 n 年 → 价值 = (1+i)<sup>n</sup></span>
+  <span class="step">第 2 笔付款（时刻 1）：累积 (n−1) 年 → 价值 = (1+i)<sup>n−1</sup></span>
+  <span class="step">... 最后一笔付款（第 n 年初，时刻 n−1）：累积 1 年 → 价值 = (1+i)</span>
+  <span class="step">终值 = (1+i) + (1+i)<sup>2</sup> + ... + (1+i)<sup>n</sup></span>
+  <span class="step">GP：首项 a = (1+i)，公比 r = (1+i)，共 n 项。求和 = (1+i)[(1+i)<sup>n</sup> − 1] / [(1+i) − 1] = (1+i)[(1+i)<sup>n</sup> − 1] / i</span>
+  <span class="step">另一种方法：s̈<sub>n¬|</sub> = (1+i)<sup>n</sup> · &auml;<sub>n¬|</sub> = (1+i)<sup>n</sup>(1 − v<sup>n</sup>)/d = [(1+i)<sup>n</sup> − 1]/d</span>
+  <span class="result">s̈<sub>n¬|</sub> = [(1 + i)<sup>n</sup> − 1] / d &emsp; (期初年金终值 / Accumulated Value, Advance)</span>
+</div>
+
+<div class="concept-box">
+  <h4>期末 vs 期初 — 乘以 (1+i) 的规律</h4>
+  <p>每一个期初年金的值，都等于对应的期末年金值乘以 (1 + i)：</p>
+  <p><strong>&auml;<sub>n¬|</sub> = (1 + i) · a<sub>n¬|</sub></strong></p>
+  <p><strong>s̈<sub>n¬|</sub> = (1 + i) · s<sub>n¬|</sub></strong></p>
+  <p>为什么？因为在年初支付而不是年末，相当于在年末支付但每笔钱都多赚了一年的利息。</p>
+</div>
+
+<!-- ==================== SECTION 3 ==================== -->
+<h2>3. 永续年金 / Perpetuities</h2>
+
+<p>
+<span class="en-term">永续年金（perpetuity）</span>是永远持续下去的年金（n → ∞）。它用于估值没有到期日的资产，比如某些政府债券（统一公债）或公司的股息流。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — 期末永续年金 a<sub>∞¬|</sub></h4>
+  <span class="step">从 a<sub>n¬|</sub> = (1 − v<sup>n</sup>) / i 出发。</span>
+  <span class="step">取 n → ∞ 的极限。因为 v &lt; 1，所以 v<sup>n</sup> → 0。</span>
+  <span class="step">a<sub>∞¬|</sub> = (1 − 0) / i = 1 / i</span>
+  <span class="result">a<sub>∞¬|</sub> = 1 / i &emsp; (期末永续年金 / Perpetuity in Arrears)</span>
+</div>
+
+<div class="formula-block">
+  <h4>推导 — 期初永续年金 &auml;<sub>∞¬|</sub></h4>
+  <span class="step">从 &auml;<sub>n¬|</sub> = (1 − v<sup>n</sup>) / d 出发。</span>
+  <span class="step">取 n → ∞ 的极限。同样 v<sup>n</sup> → 0。</span>
+  <span class="step">&auml;<sub>∞¬|</sub> = (1 − 0) / d = 1 / d</span>
+  <span class="step">另外注意：1/d = 1 + 1/i，因为 &auml;<sub>∞¬|</sub> = 1 + a<sub>∞¬|</sub>（在时刻 0 多一笔付款）。</span>
+  <span class="result">&auml;<sub>∞¬|</sub> = 1 / d = 1 + 1/i &emsp; (期初永续年金 / Perpetuity-Due)</span>
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<h2>4. 连续年金 / Continuous Annuity</h2>
+
+<p>
+<span class="en-term">连续年金（continuous annuity）</span>以每年 1 单位的速率支付，但支付流是连续的——每时每刻都有钱在流入，跨越整个 n 年。其现值记作 &abar;<sub>n¬|</sub>。
+</p>
+
+<div class="formula-block">
+  <h4>推导 — 连续年金现值</h4>
+  <span class="step">在时刻 t（0 ≤ t ≤ n）处，长度为 dt 的无穷小区间内支付的金额为 dt。</span>
+  <span class="step">贴现回时刻 0，这笔微元支付价值为 e<sup>−&delta;t</sup> dt。</span>
+  <span class="step">在整个 n 年内积分：&abar;<sub>n¬|</sub> = ∫<sub>0</sub><sup>n</sup> e<sup>−&delta;t</sup> dt</span>
+  <span class="step">e<sup>−&delta;t</sup> 的原函数是 −e<sup>−&delta;t</sup>/&delta;。</span>
+  <span class="step">求值：&abar;<sub>n¬|</sub> = [−e<sup>−&delta;t</sup>/&delta;]<sub>0</sub><sup>n</sup> = (−e<sup>−&delta;n</sup>/&delta;) − (−1/&delta;) = (1 − e<sup>−&delta;n</sup>)/&delta;</span>
+  <span class="step">因为 e<sup>−&delta;</sup> = v，所以 e<sup>−&delta;n</sup> = v<sup>n</sup>。</span>
+  <span class="result">&abar;<sub>n¬|</sub> = (1 − v<sup>n</sup>) / &delta; &emsp; (连续年金现值 / Continuous Annuity PV)</span>
+</div>
+
+<div class="concept-box">
+  <h4>模式识别 — 三种分母</h4>
+  <p>比较这三种现值的公式。它们分子都是 (1 − v<sup>n</sup>)，区别仅在于分母：</p>
+  <p style="text-align:center;"><strong>a<sub>n¬|</sub> = (1 − v<sup>n</sup>)/i &emsp; | &emsp; &auml;<sub>n¬|</sub> = (1 − v<sup>n</sup>)/d &emsp; | &emsp; &abar;<sub>n¬|</sub> = (1 − v<sup>n</sup>)/&delta;</strong></p>
+  <p>而且我们知道 i &gt; &delta; &gt; d（当利率为正时），所以：a<sub>n¬|</sub> &lt; &abar;<sub>n¬|</sub> &lt; &auml;<sub>n¬|</sub>。换句话说，付款到账越早，现值越大。</p>
+</div>
+
+<!-- ==================== SECTION 5 ==================== -->
+<h2>5. 支付频率转换 / Payment Frequency Conversions</h2>
+
+<p>
+当付款频率为每年 p 次而非每年一次时，我们使用 <span class="en-term">p 次年金（p-thly annuities）</span>。一种每年支付总额为 1、每子周期支付 1/p 的期末年金，持续 n 年，其现值记作 a<sup>(p)</sup><sub>n¬|</sub>。
+</p>
+
+<div class="formula-block">
+  <h4>定义 — p 次期末年金</h4>
+  <span class="step">共有 np 笔付款，每笔金额为 1/p，分别在时刻 1/p, 2/p, 3/p, ..., n 支付。</span>
+  <span class="step">现值：a<sup>(p)</sup><sub>n¬|</sub> = (1/p)[v<sup>1/p</sup> + v<sup>2/p</sup> + ... + v<sup>np/p</sup>]</span>
+  <span class="step">这是一个 GP，首项 v<sup>1/p</sup>/p，公比 v<sup>1/p</sup>。求和：</span>
+  <span class="step">a<sup>(p)</sup><sub>n¬|</sub> = (1/p) · v<sup>1/p</sup>(1 − v<sup>n</sup>) / (1 − v<sup>1/p</sup>)</span>
+  <span class="step">利用 1 − v<sup>1/p</sup> = 1 − (1 − d)<sup>1/p</sup> ≈ d<sup>(p)</sup>/p，再通过名义利率化简。</span>
+  <span class="step">标准公式（可以直接拿来用）是：</span>
+  <span class="result">a<sup>(p)</sup><sub>n¬|</sub> = (1 − v<sup>n</sup>) / i<sup>(p)</sup></span>
+</div>
+
+<!-- ==================== SECTION 6 ==================== -->
+<h2>6. 支付频率比较例题 / Worked Example — Comparing Payment Frequencies</h2>
+
+<div class="formula-block">
+  <h4>例题：每年 £2,000，10 年，i = 6%，求现值</h4>
+  <span class="step">已知：年付款总额 = £2,000，n = 10，i = 6% 实际利率。</span>
+  <span class="step">v = 1/1.06 = 0.943396, &ensp; d = 0.06/1.06 = 0.056604, &ensp; &delta; = ln(1.06) = 0.058269</span>
+  <span class="step"></span>
+  <span class="step"><strong>情形 A — 每年末付：</strong>每年末付款 £2,000。</span>
+  <span class="step">PV = 2000 × a<sub>10¬|</sub> = 2000 × (1 − v<sup>10</sup>)/i</span>
+  <span class="step">v<sup>10</sup> = 0.558395，所以 1 − v<sup>10</sup> = 0.441605</span>
+  <span class="step">a<sub>10¬|</sub> = 0.441605 / 0.06 = 7.36009</span>
+  <span class="step">PV = 2000 × 7.36009 = £14,720.17</span>
+  <span class="step"></span>
+  <span class="step"><strong>情形 B — 每季初付：</strong>每季初付款 £500（全年 £2,000）。</span>
+  <span class="step">先求 i<sup>(4)</sup>：(1 + i<sup>(4)</sup>/4)<sup>4</sup> = 1.06 → i<sup>(4)</sup>/4 = 1.06<sup>1/4</sup> − 1 = 0.014674</span>
+  <span class="step">i<sup>(4)</sup> = 4 × 0.014674 = 0.058695</span>
+  <span class="step">PV = 500 × &auml;<sup>(4)</sup><sub>10¬|</sub> = 500 × (1 − v<sup>10</sup>) / d<sup>(4)</sup></span>
+  <span class="step">d<sup>(4)</sup> = i<sup>(4)</sup> × (1 + i)<sup>−1/4</sup> = 0.058695 × (1.06)<sup>−0.25</sup> = 0.058695 × 0.985534 = 0.057848</span>
+  <span class="step">&auml;<sup>(4)</sup><sub>10¬|</sub> = 0.441605 / 0.057848 = 7.63327</span>
+  <span class="step">每季付款 = 2000/4 = 500。共 40 笔付款。PV = 500 × (1 − v<sup>10</sup>) / d<sup>(4)</sup></span>
+  <span class="step">PV = 500 × 0.441605 / 0.057848 = 500 × 7.63327 = £3,816.63</span>
+  <span class="step">等一下——这是每 £500 季付的结果。对于全年 £2,000：PV = 2000 × (1 − v<sup>10</sup>) / d<sup>(4)</sup></span>
+  <span class="step">PV = 2000 × 7.63327 = £15,266.55</span>
+  <span class="step"></span>
+  <span class="step"><strong>情形 C — 连续支付：</strong>支付流速率 £2,000/年，连续形式。</span>
+  <span class="step">PV = 2000 × &abar;<sub>10¬|</sub> = 2000 × (1 − v<sup>10</sup>) / &delta;</span>
+  <span class="step">&abar;<sub>10¬|</sub> = 0.441605 / 0.058269 = 7.57934</span>
+  <span class="step">PV = 2000 × 7.57934 = £15,158.67</span>
+  <span class="step"></span>
+  <span class="result">总结：年末付 = £14,720 | 季初付 = £15,267 | 连续付 = £15,159</span>
+  <span class="comment">付款到账越早，现值越高。季初付的现值比连续付略高，是因为季度付款平均来看比连续流到账更早。</span>
+</div>
+
+<!-- ==================== SECTION 7 ==================== -->
+<h2>7. 年金公式总结表 / Summary Table of Annuity Formulas</h2>
+
+<table>
+  <thead>
+    <tr><th>年金类型 / Annuity Type</th><th>现值 (PV)</th><th>终值 (AV)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>期末 / Arrears (n 年)</td><td>a<sub>n¬|</sub> = (1−v<sup>n</sup>)/i</td><td>s<sub>n¬|</sub> = ((1+i)<sup>n</sup>−1)/i</td></tr>
+    <tr><td>期初 / Advance (n 年)</td><td>&auml;<sub>n¬|</sub> = (1−v<sup>n</sup>)/d</td><td>s̈<sub>n¬|</sub> = ((1+i)<sup>n</sup>−1)/d</td></tr>
+    <tr><td>连续 / Continuous (n 年)</td><td>&abar;<sub>n¬|</sub> = (1−v<sup>n</sup>)/&delta;</td><td>s&#x304;<sub>n¬|</sub> = ((1+i)<sup>n</sup>−1)/&delta;</td></tr>
+    <tr><td>永续期末 / Perpetuity Arrears</td><td>a<sub>∞¬|</sub> = 1/i</td><td>不适用（无限）</td></tr>
+    <tr><td>永续期初 / Perpetuity-Due</td><td>&auml;<sub>∞¬|</sub> = 1/d</td><td>不适用（无限）</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== QUIZ ==================== -->
+<h2>8. 小测验 / Quick Quiz</h2>
+
+<div class="quiz-block">
+  <h4>第 1 题 — 年金现值公式</h4>
+  <p class="question">每年末支付 1 单位、持续 n 年、实际利率为 i 的年金，其现值的正确公式是什么？</p>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q31-explanation').style.display='block';document.getElementById('q31-btn').style.display='none'">A. ((1+i)<sup>n</sup> − 1) / i</div>
+  <div class="option" onclick="this.classList.add('correct');document.getElementById('q31-explanation').style.display='block';document.getElementById('q31-btn').style.display='none'">B. (1 − v<sup>n</sup>) / i</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q31-explanation').style.display='block';document.getElementById('q31-btn').style.display='none'">C. (1 − v<sup>n</sup>) / d</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q31-explanation').style.display='block';document.getElementById('q31-btn').style.display='none'">D. (1 + i)<sup>n</sup> / i</div>
+  <button id="q31-btn" onclick="document.getElementById('q31-explanation').style.display='block';this.style.display='none'">查看答案</button>
+  <div id="q31-explanation" class="explanation" style="display:none">
+    <strong>正确答案：B — (1 − v<sup>n</sup>) / i。</strong><br>
+    这是 a<sub>n¬|</sub> 的标准公式，即期末年金（annuity-immediate）的现值。<br>
+    <strong>A 为什么错：</strong>这是终值公式 s<sub>n¬|</sub>，不是现值。它给出的是时刻 n 的值，不是时刻 0 的值。<br>
+    <strong>C 为什么错：</strong>这是期初年金公式 &auml;<sub>n¬|</sub>，分母用的是 d 而不是 i。题目问的是年末付款（期末）。<br>
+    <strong>D 为什么错：</strong>这不是任何标准的年金公式，不对应任何年金值。
+  </div>
+</div>
+
+<div class="quiz-block">
+  <h4>第 2 题 — 永续年金现值</h4>
+  <p class="question">某慈善机构每年末收到一笔 £5,000 的永久性捐赠。如果 i = 4%，这笔收入流的现值是多少？</p>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q32-explanation').style.display='block';document.getElementById('q32-btn').style.display='none'">A. £5,000</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q32-explanation').style.display='block';document.getElementById('q32-btn').style.display='none'">B. £130,000</div>
+  <div class="option" onclick="this.classList.add('correct');document.getElementById('q32-explanation').style.display='block';document.getElementById('q32-btn').style.display='none'">C. £125,000</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q32-explanation').style.display='block';document.getElementById('q32-btn').style.display='none'">D. £200,000</div>
+  <button id="q32-btn" onclick="document.getElementById('q32-explanation').style.display='block';this.style.display='none'">查看答案</button>
+  <div id="q32-explanation" class="explanation" style="display:none">
+    <strong>正确答案：C — £125,000。</strong><br>
+    PV = 付款额 × a<sub>∞¬|</sub> = 5000 × (1/i) = 5000 / 0.04 = £125,000。<br>
+    <strong>A 为什么错：</strong>£5,000 仅仅是一年的付款。永续年金的现值远远高于此，因为付款永不停息。<br>
+    <strong>B 为什么错：</strong>£130,000 = 5000/0.03846，对应的是用 d ≈ 3.85% 而非 i = 4%——这是按错误利率算出的期初永续年金值。<br>
+    <strong>D 为什么错：</strong>£200,000 = 5000/0.025，对应 i = 2.5%——利率用错了。
+  </div>
+</div>
+
+<div class="quiz-block">
+  <h4>第 3 题 — 期末年金与期初年金的关系</h4>
+  <p class="question">以下哪个公式正确地表达了期初年金与期末年金的关系？</p>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q33-explanation').style.display='block';document.getElementById('q33-btn').style.display='none'">A. &auml;<sub>n¬|</sub> = a<sub>n¬|</sub> / (1 + i)</div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q33-explanation').style.display='block';document.getElementById('q33-btn').style.display='none'">B. &auml;<sub>n¬|</sub> = a<sub>n¬|</sub> − 1</div>
+  <div class="option" onclick="this.classList.add('correct');document.getElementById('q33-explanation').style.display='block';document.getElementById('q33-btn').style.display='none'">C. &auml;<sub>n¬|</sub> = (1 + i) · a<sub>n¬|</sub></div>
+  <div class="option" onclick="this.classList.add('wrong');document.getElementById('q33-explanation').style.display='block';document.getElementById('q33-btn').style.display='none'">D. &auml;<sub>n¬|</sub> = a<sub>n+1¬|</sub></div>
+  <button id="q33-btn" onclick="document.getElementById('q33-explanation').style.display='block';this.style.display='none'">查看答案</button>
+  <div id="q33-explanation" class="explanation" style="display:none">
+    <strong>正确答案：C — &auml;<sub>n¬|</sub> = (1 + i) · a<sub>n¬|</sub>。</strong><br>
+    期初年金其实就是把期末年金的每笔付款提前一个周期。每笔付款多赚一年的利息，所以现值要乘以 (1+i)。<br>
+    <strong>A 为什么错：</strong>除以 (1+i) 会让现值变小——但付款提前了，现值应该变大才对。<br>
+    <strong>B 为什么错：</strong>&auml;<sub>n¬|</sub> = 1 + a<sub>n−1¬|</sub>（在时刻 0 加一笔付款，同时去掉最后一笔）。不是 a<sub>n¬|</sub> − 1。<br>
+    <strong>D 为什么错：</strong>&auml;<sub>n¬|</sub> = 1 + a<sub>n−1¬|</sub> = a<sub>n+1¬|</sub> + v<sup>n+1</sup> − ... 这个等式一般不成立。
+  </div>
+</div>
+
+<!-- ==================== SUMMARY ==================== -->
+<div class="summary">
+  <h4>核心公式速记 — 第 0003 课</h4>
+  <ul>
+    <li>期末年金现值：a<sub>n¬|</sub> = (1 − v<sup>n</sup>) / i</li>
+    <li>期末年金终值：s<sub>n¬|</sub> = ((1 + i)<sup>n</sup> − 1) / i</li>
+    <li>期初年金现值：&auml;<sub>n¬|</sub> = (1 − v<sup>n</sup>) / d = (1 + i) · a<sub>n¬|</sub></li>
+    <li>期初年金终值：s̈<sub>n¬|</sub> = ((1 + i)<sup>n</sup> − 1) / d = (1 + i) · s<sub>n¬|</sub></li>
+    <li>现值与终值的关系：s<sub>n¬|</sub> = (1 + i)<sup>n</sup> · a<sub>n¬|</sub></li>
+    <li>期末永续年金：a<sub>∞¬|</sub> = 1 / i</li>
+    <li>期初永续年金：&auml;<sub>∞¬|</sub> = 1 / d</li>
+    <li>连续年金现值：&abar;<sub>n¬|</sub> = (1 − v<sup>n</sup>) / &delta;</li>
+    <li>p 次年金现值（期末）：a<sup>(p)</sup><sub>n¬|</sub> = (1 − v<sup>n</sup>) / i<sup>(p)</sup></li>
+    <li>大小顺序：当 i &gt; 0 时，a<sub>n¬|</sub> &lt; &abar;<sub>n¬|</sub> &lt; &auml;<sub>n¬|</sub></li>
+  </ul>
+</div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="lesson-nav">
+  <a class="prev" href="0002-force-of-interest.html">← 第 0002 课：利息力 / Force of Interest</a>
+  <a class="toc" href="../index.html">目录 / Table of Contents</a>
+  <a class="next" href="0004-loan-schedules.html">第 0004 课：贷款还款表 / Loan Schedules →</a>
+</nav>
+
+<!-- ==================== ASK AGENT ==================== -->
+<div class="ask-agent">
+  <strong>有问题吗？/ Got a question?</strong><br>
+  向助教提问：比如 <em>"为什么连续年金的分母是 &delta;？"</em> 或者 <em>"能从零开始帮我推导 s̈<sub>n¬|</sub> 吗？"</em> 或者 <em>"在做贷款计算时，什么时候用 a<sub>n¬|</sub>，什么时候用 &auml;<sub>n¬|</sub>？"</em>。任何推导或概念有不清楚的地方，助教随时帮你解答。
+</div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第 6 课：即期利率、远期利率与收益率曲线 / Spot, Forward Rates & Yield Curves</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<h1>第 6 课：即期利率、远期利率与收益率曲线<br>&#8203;<small style="font-size:1.1rem;">Spot Rates, Forward Rates &amp; Yield Curves / 即期利率与远期利率</small></h1>
+
+<p>
+不是所有的钱都有相同的"价格"。1 年后到期的现金流和 10 年后到期的现金流，应该用<em>不同</em>的利率来贴现。
+这些利率的集合构成了<span class="en-term">收益率曲线（yield curve）</span>。
+本课介绍<span class="en-term">即期利率（spot rates）</span>，通过无套利论证推导
+<span class="en-term">远期利率（forward rates）</span>，并演示如何用
+<span class="en-term">自展法（bootstrapping）</span>从观察到的债券价格推导整个即期曲线——这是考试的核心技巧。
+</p>
+
+<h2>1. 即期利率与贴现函数 / Spot Rates and the Discount Function</h2>
+
+<p>
+<span class="en-term">即期利率</span> s<sub>t</sub> 是从现在（时刻 0）到时刻 <b>t</b> 适用的利率，
+用于贴现一笔在时刻 <b>t</b> 发生的一次性现金流，中间没有息票。
+</p>
+
+<div class="key-formula">
+时刻 t 的 &pound;1 的现值 = 1 / (1 + s<sub>t</sub>)<sup>t</sup>
+</div>
+
+<p>
+<span class="en-term">贴现函数（discount function）</span> P(t) = 1/(1 + s<sub>t</sub>)<sup>t</sup> 表示
+"时刻 t 支付 &pound;1 的零息债券今天的价格"。连续时间下，P(t) = e<sup>&minus;&int;&delta;(u)du</sup>，
+但考试大纲通常使用离散年度复利。
+</p>
+
+<div class="concept-box">
+<h4>即期利率 vs 到期收益率</h4>
+<p>
+附息债券的 YTM 是用<em>同一个</em>利率去贴现所有现金流。而即期利率承认了这样一个事实：
+不同时间点的现金流，各自面临不同的风险和期限。
+也就是说，债券的真实价格应该等于每一笔现金流分别用其对应期限的即期利率来贴现后的总和：
+</p>
+<p><b>P = &Sigma;<sub>t=1 to n</sub> CF<sub>t</sub> / (1 + s<sub>t</sub>)<sup>t</sup></b></p>
+<p>这比用单一 YTM 更精确。</p>
+</div>
+
+<h2>2. 远期利率 —— 无套利推导 / Forward Rates &mdash; The No-Arbitrage Link</h2>
+
+<p>
+<span class="en-term">远期利率</span> f<sub>1,2</sub> 是你可以<em>在今天锁定</em>的、
+从时刻 t<sub>1</sub> 到时刻 t<sub>2</sub> 的借贷利率。远期利率<em>不能</em>直接观测到；
+它们是从即期利率<span class="en-term">隐含推导（implied）</span>出来的。
+</p>
+
+<h3>无套利论证</h3>
+
+<p>考虑两种投资 &pound;1 两年的策略：</p>
+
+<div class="formula-block">
+<h4>策略 A —— 直接用 2 年期即期利率投资</h4>
+<span class="step">从 &pound;1 开始。两年后： (1 + s<sub>2</sub>)<sup>2</sup></span>
+
+<h4>策略 B —— 先用 1 年期即期利率投资 1 年，然后按今天锁定的远期利率再投 1 年</h4>
+<span class="step">从 &pound;1 开始。1 年后：(1 + s<sub>1</sub>)。然后按 f<sub>1,2</sub> 再投资 1 年。</span>
+<span class="step">2 年后：(1 + s<sub>1</sub>) &times; (1 + f<sub>1,2</sub>)</span>
+
+<h4>无套利 —— 两种策略的结果必须相同</h4>
+<span class="step">(1 + s<sub>2</sub>)<sup>2</sup> = (1 + s<sub>1</sub>) &times; (1 + f<sub>1,2</sub>)</span>
+<span class="comment">如果这个等式不成立，你就可以低息借入、高息贷出，获得无风险利润。市场会瞬间消除这种套利机会。</span>
+<span class="result">f<sub>1,2</sub> = (1 + s<sub>2</sub>)<sup>2</sup> / (1 + s<sub>1</sub>) &minus; 1</span>
+</div>
+
+<p>任意 t 的一般关系为：</p>
+
+<div class="key-formula">
+(1 + s<sub>t</sub>)<sup>t</sup> = &prod;<sub>k=1 to t</sub> (1 + f<sub>k&minus;1,k</sub>)
+</div>
+
+<p>
+用通俗的话说：t 年期即期回报因子 = 沿途所有 1 年期远期回报因子的连乘积。
+</p>
+
+<h2>3. 用自展法从债券价格推导即期利率 / Bootstrapping Spot Rates from Bond Prices</h2>
+
+<p>
+考试中，通常会给你几只不同期限债券的市场价格。
+你需要用<span class="en-term">自展法（bootstrapping）</span>，从最短的债券开始，逐个解出即期利率。
+</p>
+
+<div class="formula-block">
+<h4>例题：自展收益率曲线</h4>
+<p><b>已知：</b>三只债券，面值均为 &pound;100，年息票率 4%（年末支付），均按 103% 赎回。</p>
+<table>
+<thead><tr><th>债券</th><th>期限（年）</th><th>市场价格</th></tr></thead>
+<tbody>
+<tr><td>债券 1</td><td>1</td><td>&pound;103.85</td></tr>
+<tr><td>债券 2</td><td>2</td><td>&pound;102.92</td></tr>
+<tr><td>债券 3</td><td>3</td><td>&pound;101.55</td></tr>
+</tbody>
+</table>
+
+<span class="step">第 1 步 —— 从 1 年期债券自展 s<sub>1</sub>。</span>
+<span class="comment">1 年期债券支付息票 &pound;4 + 赎回 &pound;103 = &pound;107，发生在时刻 1。</span>
+<span class="step">P<sub>1</sub> = 107 / (1 + s<sub>1</sub>) = 103.85</span>
+<span class="step">(1 + s<sub>1</sub>) = 107 / 103.85 = 1.03033</span>
+<span class="result">s<sub>1</sub> = 0.03033 = 3.033%</span>
+
+<span class="step">第 2 步 —— 利用 s<sub>1</sub> 和 2 年期债券价格自展 s<sub>2</sub>。</span>
+<span class="comment">2 年期债券在时刻 1 付 &pound;4，在时刻 2 付 &pound;4 + &pound;103 = &pound;107。</span>
+<span class="step">P<sub>2</sub> = 4 / (1 + s<sub>1</sub>) + 107 / (1 + s<sub>2</sub>)<sup>2</sup> = 102.92</span>
+<span class="step">4 / 1.03033 + 107 / (1 + s<sub>2</sub>)<sup>2</sup> = 102.92</span>
+<span class="step">3.8822 + 107 / (1 + s<sub>2</sub>)<sup>2</sup> = 102.92</span>
+<span class="step">107 / (1 + s<sub>2</sub>)<sup>2</sup> = 102.92 &minus; 3.8822 = 99.0378</span>
+<span class="step">(1 + s<sub>2</sub>)<sup>2</sup> = 107 / 99.0378 = 1.08040</span>
+<span class="step">1 + s<sub>2</sub> = &Sqrt;1.08040 = 1.03942</span>
+<span class="result">s<sub>2</sub> = 0.03942 = 3.942%</span>
+
+<span class="step">第 3 步 —— 利用 s<sub>1</sub>、s<sub>2</sub> 和 3 年期债券价格自展 s<sub>3</sub>。</span>
+<span class="comment">3 年期债券在时刻 1 和 2 各付 &pound;4，在时刻 3 付 &pound;4 + &pound;103 = &pound;107。</span>
+<span class="step">P<sub>3</sub> = 4/(1+s<sub>1</sub>) + 4/(1+s<sub>2</sub>)<sup>2</sup> + 107/(1+s<sub>3</sub>)<sup>3</sup> = 101.55</span>
+<span class="step">4/1.03033 + 4/1.08040 + 107/(1+s<sub>3</sub>)<sup>3</sup> = 101.55</span>
+<span class="step">3.8822 + 3.7027 + 107/(1+s<sub>3</sub>)<sup>3</sup> = 101.55</span>
+<span class="step">107/(1+s<sub>3</sub>)<sup>3</sup> = 101.55 &minus; 3.8822 &minus; 3.7027 = 93.9651</span>
+<span class="step">(1+s<sub>3</sub>)<sup>3</sup> = 107/93.9651 = 1.13874</span>
+<span class="step">1 + s<sub>3</sub> = (1.13874)<sup>1/3</sup> = 1.04423</span>
+<span class="result">s<sub>3</sub> = 0.04423 = 4.423%</span>
+</div>
+
+<h2>4. 从即期利率求远期利率 / Forward Rates from Spot Rates</h2>
+
+<p>有了即期曲线之后，远期利率直接可得：</p>
+
+<div class="formula-block">
+<h4>从自展结果计算远期利率</h4>
+<span class="step">f<sub>1,2</sub> = (1 + s<sub>2</sub>)<sup>2</sup> / (1 + s<sub>1</sub>) &minus; 1</span>
+<span class="step">= 1.08040 / 1.03033 &minus; 1 = 1.04859 &minus; 1</span>
+<span class="result">f<sub>1,2</sub> = 0.04859 = 4.859%</span>
+
+<span class="step">f<sub>2,3</sub> = (1 + s<sub>3</sub>)<sup>3</sup> / (1 + s<sub>2</sub>)<sup>2</sup> &minus; 1</span>
+<span class="step">= 1.13874 / 1.08040 &minus; 1 = 1.05399 &minus; 1</span>
+<span class="result">f<sub>2,3</sub> = 0.05399 = 5.399%</span>
+
+<span class="comment">注意：f<sub>1,2</sub> &gt; s<sub>1</sub> 且 f<sub>2,3</sub> &gt; f<sub>1,2</sub>，这意味着收益率曲线是向上倾斜（正常）的。</span>
+</div>
+
+<h2>5. 收益率曲线的形状及其含义 / Yield Curve Shapes &mdash; What They Mean</h2>
+
+<table>
+<thead>
+<tr><th>形状</th><th>含义</th><th>远期 vs 即期</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="en-term">正常（Normal）</span></td>
+<td>长期利率高于短期利率。市场预期经济增长和/或通货膨胀。</td>
+<td>远期利率高于即期利率（f<sub>t&minus;1,t</sub> &gt; s<sub>t&minus;1</sub>）</td>
+</tr>
+<tr>
+<td><span class="en-term">倒挂（Inverted）</span></td>
+<td>短期利率超过长期利率。通常预示着经济衰退即将来临。</td>
+<td>远期利率低于即期利率（f<sub>t&minus;1,t</sub> &lt; s<sub>t&minus;1</sub>）</td>
+</tr>
+<tr>
+<td><span class="en-term">平坦（Flat）</span></td>
+<td>所有期限的收益率大致相同。过渡状态，前景不明朗。</td>
+<td>远期利率等于即期利率</td>
+</tr>
+<tr>
+<td><span class="en-term">驼峰形（Humped）</span></td>
+<td>中期利率最高。市场预期短期内动荡，之后趋于稳定。</td>
+<td>远期利率在驼峰处与即期利率交叉</td>
+</tr>
+</tbody>
+</table>
+
+<div class="concept-box">
+<h4>远期利率作为预期</h4>
+<p>
+在<span class="en-term">纯预期理论（pure expectations hypothesis）</span>下，
+远期利率等于预期的未来即期利率。举例来说，如果 f<sub>1,2</sub> = 5%，意味着市场预期一年后的 1 年期即期利率为 5%。
+但在现实中，远期利率还包含了<span class="en-term">流动性溢价（liquidity premiums）</span>，
+因此远期利率往往会高估预期的未来即期利率。
+</p>
+</div>
+
+<div class="quiz-block">
+<h4>小测验：即期与远期利率</h4>
+
+<div class="question">Q1. s<sub>1</sub> = 2%，s<sub>2</sub> = 3%。无套利远期利率 f<sub>1,2</sub> 是多少？</div>
+<div class="option" data-correct="false">A. 2.50%</div>
+<div class="option" data-correct="true">B. 4.01%</div>
+<div class="option" data-correct="false">C. 3.00%</div>
+<div class="option" data-correct="false">D. 5.00%</div>
+
+<div class="question">Q2. 一只 2 年后到期的零息债券，每 &pound;100 面值定价为 &pound;92.46。s<sub>2</sub> 是多少？</div>
+<div class="option" data-correct="false">A. 3.00%</div>
+<div class="option" data-correct="false">B. 4.50%</div>
+<div class="option" data-correct="true">C. 4.00%</div>
+<div class="option" data-correct="false">D. 8.15%</div>
+
+<div class="question">Q3. 倒挂的收益率曲线通常意味着什么？</div>
+<div class="option" data-correct="false">A. 经济强劲增长在即。</div>
+<div class="option" data-correct="false">B. 利率预计将上升。</div>
+<div class="option" data-correct="true">C. 经济衰退可能来临；短期利率相对于长期利率异常高。</div>
+<div class="option" data-correct="false">D. 中央银行刚刚降息。</div>
+
+<button onclick="toggleAnswers(this)" style="margin-top:1rem;padding:0.5rem 1.2rem;background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;">显示答案</button>
+<div class="explanation" style="display:none;">
+<strong>答案：</strong><br>
+<strong>Q1: B（4.01%）。</strong>f<sub>1,2</sub> = (1.03<sup>2</sup>/1.02) &minus; 1 = 1.0609/1.02 &minus; 1 = 0.04010 = 4.01%。A 是两个即期利率的简单平均（错误——远期利率不是平均值）。C 忽略了复利效应。D 重复计算了利差。<br><br>
+<strong>Q2: C（4.00%）。</strong>P = 92.46 = 100/(1 + s<sub>2</sub>)<sup>2</sup> → (1 + s<sub>2</sub>)<sup>2</sup> = 100/92.46 = 1.08155 → 1 + s<sub>2</sub> = &Sqrt;1.08155 = 1.04 → s<sub>2</sub> = 4%。A 是简单收益率 (100/92.46 &minus; 1)/2 &asymp; 4.08%/2，是一个常见错误。D 是将两年总回报直接当成年利率而未做复利处理。<br><br>
+<strong>Q3: C。</strong>倒挂曲线意味着短期利率超过长期利率。历史上，这是经济衰退的前兆，因为市场预期央行会在经济疲软时降息。A 和 B 描述的是正常（向上倾斜）曲线。D 是政策行为，不是市场信号。
+</div>
+</div>
+
+<script>
+function toggleAnswers(btn) {
+  var expl = btn.nextElementSibling;
+  if (expl.style.display === 'none' || expl.style.display === '') {
+    expl.style.display = 'block';
+    btn.textContent = '隐藏答案';
+  } else {
+    expl.style.display = 'none';
+    btn.textContent = '显示答案';
+  }
+}
+</script>
+
+<div class="summary">
+<h4>关键公式</h4>
+<ul>
+<li><b>从价格求即期利率：</b> s<sub>t</sub> = (R / P)<sup>1/t</sup> &minus; 1（对零息债券）</li>
+<li><b>贴现函数：</b> P(t) = 1 / (1 + s<sub>t</sub>)<sup>t</sup></li>
+<li><b>远期利率（1 期）：</b> f<sub>t&minus;1,t</sub> = (1 + s<sub>t</sub>)<sup>t</sup> / (1 + s<sub>t&minus;1</sub>)<sup>t&minus;1</sup> &minus; 1</li>
+<li><b>链式法则：</b> (1 + s<sub>t</sub>)<sup>t</sup> = &prod;<sub>k=1 to t</sub> (1 + f<sub>k&minus;1,k</sub>)</li>
+<li><b>用即期利率为债券定价：</b> P = &Sigma;<sub>t=1 to n</sub> CF<sub>t</sub> / (1 + s<sub>t</sub>)<sup>t</sup></li>
+<li><b>自展法：</b> 从最短期限到最长期限逐个解债券，把前面求出的即期利率当作已知常数。</li>
+</ul>
+</div>
+
+<nav class="lesson-nav">
+  <a class="prev" href="/lessons/0005-bond-pricing.html">第 5 课：债券定价 / Bond Pricing</a>
+  <a class="toc" href="/">&#8962; 主页</a>
+  <a class="next" href="/lessons/0007-immunisation.html">第 7 课：免疫 / Immunisation</a>
+</nav>
+
+<div class="ask-agent">
+<strong>需要帮助？</strong>问我：<em>"带我一步步用自展法从这些债券价格推导即期利率。"</em>
+或者 <em>"倒挂的收益率曲线对投资者意味着什么？"</em>
+</div>
+
+</body>
+</html>
