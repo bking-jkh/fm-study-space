@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Mathematics 备考教学空间</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .hero { text-align: center; padding: 2rem 0 1rem; }
+    .hero h1 { font-size: 2rem; margin-bottom: 0.3rem; }
+    .hero p { color: var(--muted); font-size: 1rem; }
+    .lesson-list { margin: 1.5rem 0; }
+    .lesson-card {
+      display: block;
+      padding: 1rem 1.2rem;
+      margin: 0.6rem 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .lesson-card:hover { border-color: var(--accent); background: #fdfdf8; }
+    .lesson-card .num { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .lesson-card .title { font-size: 1.15rem; font-weight: 600; margin: 0.2rem 0; }
+    .lesson-card .en { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .lesson-card .topics { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+    .links { margin: 2rem 0; text-align: center; }
+    .links a { color: var(--accent); margin: 0 0.8rem; }
+    .progress { margin: 1rem 0; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Financial Mathematics</h1>
+  <p>金融数学 Level I 备考 · 9 课 · 中英双语</p>
+  <p class="progress">University of Birmingham · J-BJI · 2026 Semester 2</p>
+</div>
+
+<div class="concept-box">
+  <h4>学习建议</h4>
+  <p>按顺序从第 1 课学到第 9 课，每课约 45 分钟。每课末尾有选择题小测，答完再看解析。考前两天重做两套真题。</p>
+</div>
+
+<h2>课程目录</h2>
+
+<div class="lesson-list">
+  <a class="lesson-card" href="lessons/0001-interest-basics.html">
+    <div class="num">第 1 课</div>
+    <div class="title">利率基础</div>
+    <div class="en">Interest Rates Fundamentals</div>
+    <div class="topics">单利/复利 · 实际利率 i · 名义利率 i<sup>(p)</sup> · 贴现率 d · 贴现因子 v</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0002-force-of-interest.html">
+    <div class="num">第 2 课</div>
+    <div class="title">利息力与连续支付</div>
+    <div class="en">Force of Interest &amp; Continuous Payments</div>
+    <div class="topics">利息力 δ · e<sup>δ</sup> = 1+i · 分段积分 · 连续贴现</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0003-annuities.html">
+    <div class="num">第 3 课</div>
+    <div class="title">年金现值与终值</div>
+    <div class="en">Annuities: PV &amp; AV</div>
+    <div class="topics">期末年金 a<sub>n¬|</sub> · 期初年金 ä<sub>n¬|</sub> · 永续年金 · 连续年金 · p-thly</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0004-loan-schedules.html">
+    <div class="num">第 4 课</div>
+    <div class="title">贷款摊销表</div>
+    <div class="en">Loan Repayment Schedules</div>
+    <div class="topics">等额分期 · 利息/本金分解 · 前瞻法/回顾法 · 利率变动重算</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0005-bond-pricing.html">
+    <div class="num">第 5 课</div>
+    <div class="title">债券定价</div>
+    <div class="en">Bond Pricing</div>
+    <div class="topics">息票债券 · 零息债券 · 国库券 · YTM · 溢价/折价</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0006-spot-forward-rates.html">
+    <div class="num">第 6 课</div>
+    <div class="title">即期利率与远期利率</div>
+    <div class="en">Spot &amp; Forward Rates</div>
+    <div class="topics">Spot Rate · Forward Rate · 自助法(Bootstrapping) · 收益率曲线</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0007-immunisation.html">
+    <div class="num">第 7 课</div>
+    <div class="title">免疫理论与雷丁顿条件</div>
+    <div class="en">Immunisation &amp; Redington's Conditions</div>
+    <div class="topics">久期(Duration) · 凸性(Convexity) · Redington 三条件 · 免疫验证</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0008-stochastic-portfolio.html">
+    <div class="num">第 8 课</div>
+    <div class="title">随机利率与投资组合</div>
+    <div class="en">Stochastic Interest &amp; Portfolio Theory</div>
+    <div class="topics">随机利率期望 · 方差推导 · 对数正态 · 最小方差组合</div>
+  </a>
+
+  <a class="lesson-card" href="lessons/0009-utility-capm.html">
+    <div class="num">第 9 课</div>
+    <div class="title">效用理论、风险厌恶与 CAPM</div>
+    <div class="en">Utility Theory, Risk Aversion &amp; CAPM</div>
+    <div class="topics">ARA/RRA/CRRA · 确定性等价 · SML · Beta · EMH 三种形式</div>
+  </a>
+</div>
+
+<h2>参考资料</h2>
+
+<div class="lesson-list">
+  <a class="lesson-card" href="reference/glossary.html">
+    <div class="title">中英术语对照表</div>
+    <div class="en">Bilingual Glossary</div>
+    <div class="topics">7 大主题 · 100+ 术语 · 按主题分组</div>
+  </a>
+</div>
+
+<div class="links">
+  <a href="MISSION.md">学习目标</a>
+  <a href="NOTES.md">考试笔记</a>
+  <a href="RESOURCES.md">资源清单</a>
+</div>
+
+<div class="ask-agent">
+  <strong>有问题？</strong><br>
+  在 Claude Code 中打开任意课程，直接向 AI 助教提问，例如：<em>"帮我再推导一遍 a<sub>n¬|</sub> 的公式"</em> 或 <em>"spot rate 和 forward rate 到底有什么区别？"</em>
+</div>
+
+</body>
+</html>
